@@ -1,0 +1,732 @@
+/* ==========================================================================
+   Open Design — extracted design system
+   Source: apps/web/src/index.css (open-design v0.7.0)
+
+   A neutral, warm-paper product workspace. Drop this single file into any
+   HTML/React/Vue project and use the CSS variables + primitive classes.
+   ========================================================================== */
+
+/* -------- 1. Tokens (light = default) ----------------------------------- */
+:root {
+  /* Surfaces — neutral app chrome (warm off-white). */
+  --bg:           #faf9f7;
+  --bg-app:       #faf9f7;
+  --bg-panel:     #ffffff;
+  --bg-subtle:    #eef1f5;
+  --bg-muted:     #e4e8ef;
+  --bg-elevated:  #ffffff;
+  --border:        #e1e5eb;
+  --border-strong: #c9d0da;
+  --border-soft:   #edf0f4;
+
+  /* Text — warm near-black on warm off-white. */
+  --text:        #1a1916;
+  --text-strong: #0d0c0a;
+  --text-muted:  #74716b;
+  --text-soft:   #989590;
+  --text-faint:  #b3b0a8;
+
+  /* Accent — Open Design action color (terracotta). Use for primary CTAs. */
+  --accent:        #c96442;
+  --accent-strong: #b45a3b;
+  --accent-soft:   #f5d8cb;
+  --accent-tint:   #fbeee5;
+  --accent-hover:  #b45a3b;
+
+  /* Semantic status tints (used in pills, badges, banners). */
+  --green:        #1f7a3a;
+  --green-bg:     #e8f7ee;
+  --green-border: #c6ead2;
+  --blue:         #2348b8;
+  --blue-bg:      #e8efff;
+  --blue-border:  #c8d6ff;
+  --purple:       #6c3aa6;
+  --purple-bg:    #f3ecf9;
+  --purple-border:#e4d4f1;
+  --red:          #9c2a25;
+  --red-bg:       #fdecea;
+  --red-border:   #f5c6c2;
+  --amber:        #b26200;
+  --amber-bg:     #fff3e0;
+
+  /* Elevation. */
+  --shadow-xs: 0 1px 0 rgba(28, 27, 26, 0.04);
+  --shadow-sm: 0 1px 2px rgba(28, 27, 26, 0.05), 0 1px 3px rgba(28, 27, 26, 0.04);
+  --shadow-md: 0 6px 24px rgba(28, 27, 26, 0.07), 0 2px 6px rgba(28, 27, 26, 0.04);
+  --shadow-lg: 0 24px 60px rgba(28, 27, 26, 0.16), 0 8px 16px rgba(28, 27, 26, 0.07);
+
+  /* Radii. */
+  --radius-sm:   8px;
+  --radius:      12px;
+  --radius-lg:   16px;
+  --radius-pill: 999px;
+
+  /* Selection indicator — intentionally separate from --accent so a "selected"
+     state and a primary CTA can coexist without competing. */
+  --selected:      #2563eb;
+  --selected-soft: rgba(37, 99, 235, 0.16);
+
+  /* Fonts. */
+  --serif: 'Source Serif Pro', 'Source Serif 4', 'Iowan Old Style', 'Apple Garamond', Georgia, 'Times New Roman', serif;
+  --sans:  -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --mono:  ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* -------- 2. Dark theme ------------------------------------------------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg:           #1a1917;
+  --bg-app:       #1a1917;
+  --bg-panel:     #222120;
+  --bg-subtle:    #272523;
+  --bg-muted:     #2e2c29;
+  --bg-elevated:  #2a2825;
+  --border:        #333128;
+  --border-strong: #46433c;
+  --border-soft:   #2a2825;
+
+  --text:        #e8e4dc;
+  --text-strong: #f2ede4;
+  --text-muted:  #9a9690;
+  --text-soft:   #6e6b65;
+  --text-faint:  #4e4b46;
+
+  --accent:        #d97a56;
+  --accent-strong: #e8896a;
+  --accent-soft:   #3d2318;
+  --accent-tint:   #2e1a12;
+  --accent-hover:  #e8896a;
+
+  --green:        #4caf72;  --green-bg:  #0f2a18; --green-border:  #1a4028;
+  --blue:         #6b8fe8;  --blue-bg:   #0f1a38; --blue-border:   #1a2c58;
+  --purple:       #a87dd4;  --purple-bg: #1e1030; --purple-border: #321a50;
+  --red:          #e06b65;  --red-bg:    #2a0e0c; --red-border:    #451714;
+  --amber:        #e09a40;  --amber-bg:  #2a1a04;
+
+  --shadow-xs: 0 1px 0 rgba(0, 0, 0, 0.2);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 6px 24px rgba(0, 0, 0, 0.4), 0 2px 6px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.6), 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* Follow OS preference when no explicit data-theme is set. */
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) {
+    color-scheme: dark;
+    --bg: #1a1917; --bg-app: #1a1917; --bg-panel: #222120;
+    --bg-subtle: #272523; --bg-muted: #2e2c29; --bg-elevated: #2a2825;
+    --border: #333128; --border-strong: #46433c; --border-soft: #2a2825;
+    --text: #e8e4dc; --text-strong: #f2ede4; --text-muted: #9a9690;
+    --text-soft: #6e6b65; --text-faint: #4e4b46;
+    --accent: #d97a56; --accent-strong: #e8896a; --accent-soft: #3d2318;
+    --accent-tint: #2e1a12; --accent-hover: #e8896a;
+    --green: #4caf72; --green-bg: #0f2a18; --green-border: #1a4028;
+    --blue: #6b8fe8; --blue-bg: #0f1a38; --blue-border: #1a2c58;
+    --purple: #a87dd4; --purple-bg: #1e1030; --purple-border: #321a50;
+    --red: #e06b65; --red-bg: #2a0e0c; --red-border: #451714;
+    --amber: #e09a40; --amber-bg: #2a1a04;
+    --shadow-xs: 0 1px 0 rgba(0, 0, 0, 0.2);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 6px 24px rgba(0, 0, 0, 0.4), 0 2px 6px rgba(0, 0, 0, 0.25);
+    --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.6), 0 8px 16px rgba(0, 0, 0, 0.3);
+  }
+}
+
+/* -------- 3. Base ------------------------------------------------------- */
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: var(--sans);
+  color: var(--text);
+  background: var(--bg-app);
+  font-size: 13.5px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* sr-only — visually hidden but available to screen readers. */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* -------- 4. Buttons ---------------------------------------------------- */
+button {
+  font: inherit;
+  color: var(--text);
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
+}
+button:hover:not(:disabled)  { background: var(--bg-subtle); border-color: var(--border-strong); }
+button:focus-visible         { outline: 2px solid var(--accent); outline-offset: 2px; }
+button:disabled              { opacity: 0.5; cursor: not-allowed; }
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+  font-weight: 500;
+  box-shadow: 0 1px 0 rgba(180, 90, 59, 0.18) inset, var(--shadow-xs);
+}
+button.primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+button.primary-ghost {
+  background: var(--bg-panel);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 500;
+}
+button.primary-ghost:hover:not(:disabled) { background: var(--accent-tint); }
+
+button.ghost {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text);
+}
+button.ghost:hover:not(:disabled) { background: var(--bg-subtle); border-color: var(--border-strong); }
+
+/* Transient "did it" success state. Toggle .is-success-flash for ~2s after
+   a successful action, then remove. */
+button.ghost.is-success-flash {
+  border-color: var(--green-border);
+  background: var(--green-bg);
+  color: var(--green);
+}
+button.ghost.is-success-flash:hover:not(:disabled) { background: var(--green-bg); }
+
+button.subtle {
+  background: var(--bg-subtle);
+  border-color: transparent;
+  color: var(--text);
+}
+button.subtle:hover:not(:disabled) { background: var(--bg-muted); }
+
+button.icon-btn { padding: 6px 10px; font-size: 13px; }
+
+/* -------- 5. Inputs ----------------------------------------------------- */
+input, textarea, select {
+  font: inherit;
+  color: var(--text);
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 7px 10px;
+  width: 100%;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+input::placeholder, textarea::placeholder { color: var(--text-faint); }
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--selected);
+  box-shadow: 0 0 0 3px var(--selected-soft);
+}
+textarea { resize: vertical; font-family: inherit; }
+
+/* Quieter, neutral focus ring — use on forms where a brand CTA in the
+   same panel should remain the loudest element. */
+.quiet-focus input:focus,
+.quiet-focus textarea:focus,
+.quiet-focus select:focus {
+  border-color: var(--text);
+  box-shadow: 0 0 0 3px rgba(28, 27, 26, 0.08);
+}
+
+/* Custom <select> chrome — strips native widget, paints a caret SVG. */
+select {
+  padding-right: 32px;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%2374716b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='3 5 6 8 9 5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 12px 12px;
+}
+select::-ms-expand { display: none; }
+[data-theme='dark'] select,
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) select {
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%239a9690' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='3 5 6 8 9 5'/%3E%3C/svg%3E");
+  }
+}
+
+/* -------- 6. Custom select (.od-select) --------------------------------
+   For React/Vue components that render their own popover. Markup:
+     <div class="od-select">
+       <button class="od-select-trigger" aria-expanded="false">
+         <span class="od-select-value">Label</span><svg>caret</svg>
+       </button>
+       <div class="od-select-menu inline">
+         <button class="od-select-option selected">
+           <span class="od-select-option-label">Option</span>
+           <span class="od-select-option-check">✓</span>
+         </button>
+       </div>
+     </div>
+   ----------------------------------------------------------------------- */
+.od-select { position: relative; width: 100%; min-width: 0; }
+.od-select-trigger {
+  width: 100%; min-width: 0; min-height: 36px;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center; gap: 8px; padding: 7px 10px;
+  font: inherit; color: var(--text); text-align: left;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color 120ms ease, box-shadow 120ms ease, background 120ms ease;
+}
+.od-select-trigger:hover:not(:disabled),
+.od-select-trigger[aria-expanded='true'] {
+  border-color: var(--border-strong);
+  background: var(--bg-subtle);
+}
+.od-select-trigger:focus-visible,
+.od-select-trigger[aria-expanded='true'] {
+  outline: none;
+  border-color: var(--selected);
+  box-shadow: 0 0 0 3px var(--selected-soft);
+}
+.od-select-trigger:disabled { opacity: 0.55; cursor: not-allowed; }
+.od-select-trigger svg { color: var(--text-muted); transition: transform 120ms ease; }
+.od-select-trigger[aria-expanded='true'] svg { transform: rotate(180deg); }
+
+.od-select-value, .od-select-option-label {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+.od-select-menu {
+  z-index: 9000; padding: 4px;
+  overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain;
+  max-width: calc(100vw - 24px);
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+}
+.od-select-menu.portal { position: fixed; }
+.od-select-menu.inline { position: absolute; top: calc(100% + 4px); left: 0; right: 0; max-height: min(280px, 48vh); }
+
+.od-select-option {
+  width: 100%; min-width: 0; min-height: 30px;
+  display: grid; grid-template-columns: minmax(0, 1fr) 16px;
+  align-items: center; gap: 8px; padding: 6px 8px;
+  color: var(--text); background: transparent;
+  border: 0; border-radius: 6px;
+  font: inherit; font-size: 12.5px; text-align: left; cursor: pointer;
+}
+.od-select-option:hover:not(:disabled),
+.od-select-option.active:not(:disabled) { background: var(--bg-subtle); }
+.od-select-option.selected             { color: var(--text); font-weight: 600; }
+.od-select-option:disabled             { opacity: 0.45; cursor: not-allowed; }
+.od-select-option-check {
+  display: inline-flex; justify-content: center;
+  color: var(--selected); opacity: 0;
+}
+.od-select-option.selected .od-select-option-check { opacity: 1; }
+
+.od-select-group + .od-select-group {
+  margin-top: 4px; padding-top: 4px;
+  border-top: 1px solid var(--border-soft);
+}
+.od-select-group-label {
+  padding: 6px 8px 4px;
+  color: var(--text-faint);
+  font-size: 11px; font-weight: 600;
+}
+
+/* -------- 7. Code ------------------------------------------------------- */
+code {
+  font-family: var(--mono);
+  background: var(--bg-subtle);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.92em;
+  color: var(--text);
+}
+
+/* -------- 8. Surfaces & elevation (synthesized helpers) ----------------- */
+/* These weren't standalone primitives in the source — they're distilled
+   from how the app composes panels, cards, and popovers. */
+
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 16px;
+}
+
+.popover {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  padding: 4px;
+}
+
+.divider { border: 0; border-top: 1px solid var(--border-soft); margin: 12px 0; }
+
+/* -------- 9. Status pills (synthesized from semantic tokens) ------------ */
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 2px 8px;
+  font-size: 11.5px; font-weight: 600;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+.pill.green  { color: var(--green);  background: var(--green-bg);  border-color: var(--green-border); }
+.pill.blue   { color: var(--blue);   background: var(--blue-bg);   border-color: var(--blue-border); }
+.pill.purple { color: var(--purple); background: var(--purple-bg); border-color: var(--purple-border); }
+.pill.red    { color: var(--red);    background: var(--red-bg);    border-color: var(--red-border); }
+.pill.amber  { color: var(--amber);  background: var(--amber-bg);  border-color: var(--amber); }
+.pill.accent { color: var(--accent); background: var(--accent-tint); border-color: var(--accent-soft); }
+
+/* -------- 10. Alternative themes ---------------------------------------
+   Each block is a complete token override. Switch by setting
+   `<html data-theme="slate">` (or forest / plum / midnight). Dark and
+   the default warm light theme are defined above.
+   ----------------------------------------------------------------------- */
+
+/* Slate — cool gray surfaces, indigo CTA, sky-blue selection. */
+[data-theme="slate"] {
+  color-scheme: light;
+  --bg: #f7f8fa; --bg-app: #f7f8fa; --bg-panel: #ffffff;
+  --bg-subtle: #eef1f6; --bg-muted: #dde2eb; --bg-elevated: #ffffff;
+  --border: #dde2eb; --border-strong: #b9c0cd; --border-soft: #eef1f6;
+
+  --text: #0f172a; --text-strong: #020617; --text-muted: #475569;
+  --text-soft: #64748b; --text-faint: #94a3b8;
+
+  --accent: #4f46e5; --accent-strong: #4338ca; --accent-soft: #c7d2fe;
+  --accent-tint: #eef2ff; --accent-hover: #4338ca;
+
+  --selected: #0ea5e9;
+  --selected-soft: rgba(14, 165, 233, 0.18);
+}
+
+/* Forest — warm cream, emerald CTA, teal selection. */
+[data-theme="forest"] {
+  color-scheme: light;
+  --bg: #f6f7f2; --bg-app: #f6f7f2; --bg-panel: #ffffff;
+  --bg-subtle: #eaf0e7; --bg-muted: #dde6d8; --bg-elevated: #ffffff;
+  --border: #dce4d3; --border-strong: #b6c4a8; --border-soft: #eaf0e7;
+
+  --text: #0e2920; --text-strong: #04140f; --text-muted: #4a6b5c;
+  --text-soft: #6b8478; --text-faint: #9eb0a5;
+
+  --accent: #0e8a6a; --accent-strong: #0c6c54; --accent-soft: #bfe3d2;
+  --accent-tint: #e3f3ec; --accent-hover: #0c6c54;
+
+  --selected: #0d9488;
+  --selected-soft: rgba(13, 148, 136, 0.18);
+}
+
+/* Plum — cool off-white, violet CTA, fuchsia selection. */
+[data-theme="plum"] {
+  color-scheme: light;
+  --bg: #faf7fb; --bg-app: #faf7fb; --bg-panel: #ffffff;
+  --bg-subtle: #f1ebf5; --bg-muted: #e6dcec; --bg-elevated: #ffffff;
+  --border: #e6dcec; --border-strong: #c8b7d3; --border-soft: #f1ebf5;
+
+  --text: #1f0a2e; --text-strong: #0d0218; --text-muted: #6b4f7d;
+  --text-soft: #8a719a; --text-faint: #a995b3;
+
+  --accent: #7c3aed; --accent-strong: #6d28d9; --accent-soft: #ddc9f4;
+  --accent-tint: #f3ebff; --accent-hover: #6d28d9;
+
+  --selected: #d946ef;
+  --selected-soft: rgba(217, 70, 239, 0.18);
+}
+
+/* Midnight — deep navy dark theme, indigo CTA. */
+[data-theme="midnight"] {
+  color-scheme: dark;
+  --bg: #0b1220; --bg-app: #0b1220; --bg-panel: #111a2e;
+  --bg-subtle: #172238; --bg-muted: #1f2c45; --bg-elevated: #142036;
+  --border: #1e2a44; --border-strong: #2b3a59; --border-soft: #172238;
+
+  --text: #dde6f5; --text-strong: #f1f5fc; --text-muted: #8a9ab8;
+  --text-soft: #677693; --text-faint: #4a5876;
+
+  --accent: #818cf8; --accent-strong: #a5b4fc; --accent-soft: #1a234a;
+  --accent-tint: #131b3a; --accent-hover: #a5b4fc;
+
+  --green: #4caf72; --green-bg: #0f2a18; --green-border: #1a4028;
+  --blue: #6b8fe8;  --blue-bg:  #0f1a38; --blue-border:  #1a2c58;
+  --purple: #a87dd4; --purple-bg: #1e1030; --purple-border: #321a50;
+  --red: #e06b65;    --red-bg:    #2a0e0c; --red-border:    #451714;
+  --amber: #e09a40;  --amber-bg:  #2a1a04;
+
+  --selected: #38bdf8;
+  --selected-soft: rgba(56, 189, 248, 0.22);
+
+  --shadow-xs: 0 1px 0 rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 6px 24px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.7), 0 8px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* -------- 11. Additional primitives ------------------------------------ */
+
+/* Alerts — full-width info/success/warning/danger banners. */
+.alert {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-panel);
+  color: var(--text);
+  font-size: 12.5px;
+  align-items: flex-start;
+}
+.alert-icon {
+  width: 20px; height: 20px; flex: 0 0 auto;
+  display: grid; place-items: center;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-size: 11px; font-weight: 700;
+}
+.alert-title { font-weight: 600; color: var(--text-strong); margin-bottom: 2px; }
+.alert.info    { background: var(--blue-bg);  border-color: var(--blue-border); }
+.alert.info    .alert-icon { background: color-mix(in srgb, var(--blue) 16%, transparent);  color: var(--blue); }
+.alert.success { background: var(--green-bg); border-color: var(--green-border); }
+.alert.success .alert-icon { background: color-mix(in srgb, var(--green) 16%, transparent); color: var(--green); }
+.alert.warning { background: var(--amber-bg); border-color: color-mix(in srgb, var(--amber) 35%, transparent); }
+.alert.warning .alert-icon { background: color-mix(in srgb, var(--amber) 16%, transparent); color: var(--amber); }
+.alert.danger  { background: var(--red-bg);   border-color: var(--red-border); }
+.alert.danger  .alert-icon { background: color-mix(in srgb, var(--red) 16%, transparent);   color: var(--red); }
+
+/* Switch — iOS-style toggle. <label class="switch"><input type="checkbox"><span class="switch-slider"></span></label> */
+.switch { position: relative; display: inline-block; width: 32px; height: 18px; vertical-align: middle; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.switch-slider {
+  position: absolute; inset: 0;
+  background: var(--bg-muted);
+  border-radius: 999px;
+  transition: background 120ms ease;
+  cursor: pointer;
+}
+.switch-slider::before {
+  content: ''; position: absolute; left: 2px; top: 2px;
+  width: 14px; height: 14px;
+  background: var(--bg-panel);
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 120ms ease;
+}
+.switch input:checked + .switch-slider { background: var(--accent); }
+.switch input:checked + .switch-slider::before { transform: translateX(14px); }
+.switch input:focus-visible + .switch-slider { box-shadow: 0 0 0 3px var(--selected-soft); }
+
+/* Checkbox / radio — custom-styled to match the accent. */
+input[type="checkbox"].od-check,
+input[type="radio"].od-radio {
+  appearance: none; -webkit-appearance: none;
+  width: 16px; height: 16px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-panel);
+  border-radius: 4px;
+  display: inline-grid; place-items: center;
+  cursor: pointer; padding: 0; margin: 0;
+  vertical-align: middle;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+input[type="radio"].od-radio { border-radius: 999px; }
+input[type="checkbox"].od-check:hover,
+input[type="radio"].od-radio:hover { border-color: var(--text-muted); }
+input[type="checkbox"].od-check:checked,
+input[type="radio"].od-radio:checked { background: var(--accent); border-color: var(--accent); }
+input[type="checkbox"].od-check:focus-visible,
+input[type="radio"].od-radio:focus-visible { outline: 2px solid var(--selected); outline-offset: 2px; }
+input[type="checkbox"].od-check:checked::after {
+  content: ''; width: 4px; height: 8px;
+  border: solid white; border-width: 0 2px 2px 0;
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+input[type="radio"].od-radio:checked::after {
+  content: ''; width: 6px; height: 6px;
+  background: white; border-radius: 999px;
+}
+
+/* Progress bar. */
+.progress {
+  width: 100%; height: 6px;
+  background: var(--bg-muted);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-bar {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 200ms ease;
+}
+.progress.green .progress-bar { background: var(--green); }
+.progress.blue  .progress-bar { background: var(--blue);  }
+.progress.amber .progress-bar { background: var(--amber); }
+.progress.red   .progress-bar { background: var(--red);   }
+
+/* Tooltip — pure CSS via [data-tooltip]. */
+[data-tooltip] { position: relative; }
+[data-tooltip]:hover::after,
+[data-tooltip]:focus-visible::after {
+  content: attr(data-tooltip);
+  position: absolute; bottom: calc(100% + 6px); left: 50%;
+  transform: translateX(-50%);
+  background: var(--text-strong);
+  color: var(--bg-panel);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px; font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: var(--shadow-md);
+  z-index: 100;
+}
+
+/* Avatar — initials circle. Stack overlaps siblings. */
+.avatar {
+  width: 28px; height: 28px;
+  border-radius: 999px;
+  background: var(--bg-muted);
+  color: var(--text-muted);
+  display: inline-grid; place-items: center;
+  font-size: 11px; font-weight: 600;
+  border: 2px solid var(--bg-panel);
+  flex: 0 0 auto;
+}
+.avatar.accent { background: var(--accent-tint); color: var(--accent); }
+.avatar.green  { background: var(--green-bg);    color: var(--green); }
+.avatar.blue   { background: var(--blue-bg);     color: var(--blue); }
+.avatar.purple { background: var(--purple-bg);   color: var(--purple); }
+.avatar-stack { display: inline-flex; }
+.avatar-stack .avatar + .avatar { margin-left: -8px; }
+
+/* Modal — overlay + dialog container. */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(28, 27, 26, 0.4);
+  display: grid; place-items: center;
+  z-index: 1000; padding: 20px;
+  animation: od-fade 120ms ease;
+}
+[data-theme="dark"] .modal-overlay,
+[data-theme="midnight"] .modal-overlay { background: rgba(0, 0, 0, 0.6); }
+.modal {
+  background: var(--bg-panel);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+  max-width: 480px; width: 100%;
+  padding: 20px;
+}
+.modal-title { font-size: 16px; font-weight: 600; color: var(--text-strong); margin: 0 0 4px; letter-spacing: -0.01em; }
+.modal-desc  { color: var(--text-muted); font-size: 13px; margin: 0 0 16px; line-height: 1.5; }
+.modal-foot  { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+@keyframes od-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Toast — bottom-right stack. */
+.toast-container {
+  position: fixed; bottom: 16px; right: 16px;
+  display: grid; gap: 8px;
+  z-index: 1100;
+}
+.toast {
+  background: var(--text-strong);
+  color: var(--bg-panel);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  font-size: 12.5px;
+  display: flex; align-items: center; gap: 10px;
+  min-width: 240px;
+}
+.toast.success { background: var(--green); color: white; }
+.toast.danger  { background: var(--red);   color: white; }
+
+/* Segmented control — radio-as-buttons alternative to tabs. */
+.segmented {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg-panel);
+}
+.segmented button {
+  border: 0; border-radius: 0;
+  padding: 5px 12px; font-size: 12px;
+  background: var(--bg-panel);
+  color: var(--text-muted);
+}
+.segmented button + button { border-left: 1px solid var(--border); }
+.segmented button:hover:not(.is-active) { background: var(--bg-subtle); color: var(--text); }
+.segmented button.is-active {
+  background: var(--bg-subtle);
+  color: var(--text-strong);
+  font-weight: 500;
+}
+
+/* Chip — closeable tag. */
+.chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 4px 3px 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  color: var(--text);
+}
+.chip button {
+  padding: 0 4px; font-size: 14px; line-height: 1;
+  background: transparent; border: 0; border-radius: 999px;
+  color: var(--text-muted);
+}
+.chip button:hover { background: var(--bg-muted); color: var(--text); }
+
+/* Key-value list. */
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; font-size: 12.5px; margin: 0; }
+.kv dt { color: var(--text-muted); }
+.kv dd { margin: 0; color: var(--text); }
+
+/* Skeleton — shimmer placeholder. */
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-subtle) 0%, var(--bg-muted) 50%, var(--bg-subtle) 100%);
+  background-size: 200% 100%;
+  border-radius: 6px;
+  animation: od-skel 1.2s ease-in-out infinite;
+}
+@keyframes od-skel {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* kbd — keyboard shortcut hint. */
+kbd {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--text-faint);
+  background: var(--bg-subtle);
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border-soft);
+}

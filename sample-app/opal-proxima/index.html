@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Opal Proxima</title>
+  <link rel="stylesheet" href="../../design-system/design-system.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="op-app">
+
+    <!-- Sidebar -->
+    <aside class="op-sidebar">
+      <div class="op-brand">
+        <div class="op-brand-mark"></div>
+        <div class="op-brand-text">
+          <div class="op-brand-name">Opal Proxima</div>
+          <div class="op-brand-sub">homelab control plane</div>
+        </div>
+      </div>
+
+      <nav class="op-nav">
+        <div class="op-nav-section">Workspace</div>
+        <a href="index.html" class="op-nav-item is-active">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>
+          Projects <span class="op-nav-count">14</span>
+        </a>
+        <a href="worktrees.html" class="op-nav-item">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h12M2 8h12M2 12h7"/></svg>
+          Worktrees <span class="op-nav-count">7</span>
+        </a>
+        <a href="#" class="op-nav-item">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1.5l6 3v6l-6 3-6-3v-6l6-3z"/><path d="M2 4.5l6 3 6-3M8 7.5v7"/></svg>
+          Deployments
+        </a>
+        <a href="logs.html" class="op-nav-item">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3h12v10H2z"/><path d="M5 6h6M5 9h4"/></svg>
+          Logs
+        </a>
+
+        <div class="op-nav-section">Cluster</div>
+        <a href="cluster.html" class="op-nav-item">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 2v12M2 8h12"/></svg>
+          Cluster
+        </a>
+        <a href="#" class="op-nav-item">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h10v7H3zM5 6V4a3 3 0 016 0v2"/></svg>
+          Secrets
+        </a>
+        <a href="settings.html" class="op-nav-item">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="2.5"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.2 3.2l1.4 1.4M11.4 11.4l1.4 1.4M3.2 12.8l1.4-1.4M11.4 4.6l1.4-1.4"/></svg>
+          Settings
+        </a>
+        <div class="op-nav-section">External</div>
+        <a href="marketing.html" class="op-nav-item">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8a6 6 0 1112 0 6 6 0 01-12 0zM8 2v12M2 8h12"/></svg>
+          Landing page
+        </a>
+      </nav>
+
+      <div class="op-sidebar-foot">
+        <div class="op-health">
+          <span class="op-dot is-green"></span>
+          <div>
+            <div class="op-health-title">Daemon healthy</div>
+            <div class="op-health-sub">k3s · 4 nodes · 18 CPU</div>
+          </div>
+        </div>
+        <button class="ghost icon-btn" title="Toggle theme" onclick="(()=>{const r=document.documentElement;const cur=r.getAttribute('data-theme');r.setAttribute('data-theme',cur==='dark'?'light':'dark');})()">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 9a5 5 0 01-6-6 5 5 0 106 6z"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="op-main">
+      <header class="op-header">
+        <div class="op-crumbs">
+          <span class="op-crumb-muted">Workspace</span>
+          <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="4.5 3 7.5 6 4.5 9"/></svg>
+          <span>Projects</span>
+        </div>
+
+        <div class="op-search">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+          <input placeholder="Search projects, branches, services…" />
+          <kbd>⌘K</kbd>
+        </div>
+
+        <div class="op-header-actions">
+          <select id="theme-picker" style="width:auto" title="Theme">
+            <option value="">Warm (light)</option>
+            <option value="dark">Warm (dark)</option>
+            <option value="slate">Slate</option>
+            <option value="forest">Forest</option>
+            <option value="plum">Plum</option>
+            <option value="midnight">Midnight</option>
+          </select>
+          <button class="ghost">Import repo</button>
+          <button class="primary">
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v10M3 8h10"/></svg>
+            New project
+          </button>
+        </div>
+      </header>
+
+      <section class="op-content">
+
+        <!-- Stat strip -->
+        <div class="op-stats">
+          <div class="op-stat">
+            <div class="op-stat-label">Running</div>
+            <div class="op-stat-value">11</div>
+            <div class="op-stat-foot"><span class="pill green">+2</span> from yesterday</div>
+          </div>
+          <div class="op-stat">
+            <div class="op-stat-label">Stopped</div>
+            <div class="op-stat-value">3</div>
+            <div class="op-stat-foot"><span class="pill">unchanged</span></div>
+          </div>
+          <div class="op-stat">
+            <div class="op-stat-label">Pending deploys</div>
+            <div class="op-stat-value">2</div>
+            <div class="op-stat-foot"><span class="pill amber">CI running</span></div>
+          </div>
+          <div class="op-stat">
+            <div class="op-stat-label">Cluster CPU</div>
+            <div class="op-stat-value">42<span class="op-stat-unit">%</span></div>
+            <div class="op-stat-foot"><span class="pill blue">7.6 / 18 cores</span></div>
+          </div>
+        </div>
+
+        <!-- Filters row -->
+        <div class="op-filters">
+          <div class="op-tabs">
+            <button class="op-tab is-active">All <span>14</span></button>
+            <button class="op-tab">Running <span>11</span></button>
+            <button class="op-tab">Stopped <span>3</span></button>
+            <button class="op-tab">Failing <span>1</span></button>
+          </div>
+
+          <div class="op-filter-controls">
+            <select style="width:auto">
+              <option>Namespace: all</option>
+              <option>dev</option>
+              <option>prod</option>
+              <option>apps</option>
+            </select>
+            <select style="width:auto">
+              <option>Sort: last deploy</option>
+              <option>Name</option>
+              <option>Status</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Projects table -->
+        <div class="panel op-table-wrap">
+          <table class="op-table">
+            <thead>
+              <tr>
+                <th>Project</th>
+                <th>Status</th>
+                <th>Branch</th>
+                <th>CI</th>
+                <th>Namespace</th>
+                <th>Last deploy</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="op-proj"><span class="op-proj-mark" style="background:#c96442"></span>
+                    <div><div class="op-proj-name">open-design</div><div class="op-proj-sub">apps/web · port 7456</div></div>
+                  </div>
+                </td>
+                <td><span class="pill green"><span class="op-dot is-green"></span>running</span></td>
+                <td><code>main</code></td>
+                <td><span class="pill green">passing</span></td>
+                <td><span class="op-ns">prod</span></td>
+                <td class="op-muted">2h ago · v0.7.0</td>
+                <td class="op-actions">
+                  <button class="ghost icon-btn">Logs</button>
+                  <button class="ghost icon-btn">⋯</button>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="op-proj"><span class="op-proj-mark" style="background:#2348b8"></span>
+                    <div><div class="op-proj-name">unperfect-api</div><div class="op-proj-sub">strapi · port 1337</div></div>
+                  </div>
+                </td>
+                <td><span class="pill green"><span class="op-dot is-green"></span>running</span></td>
+                <td><code>main</code></td>
+                <td><span class="pill green">passing</span></td>
+                <td><span class="op-ns">prod</span></td>
+                <td class="op-muted">5h ago · v2.3.1</td>
+                <td class="op-actions">
+                  <button class="ghost icon-btn">Logs</button>
+                  <button class="ghost icon-btn">⋯</button>
+                </td>
+              </tr>
+              <tr class="is-selected">
+                <td>
+                  <div class="op-proj"><span class="op-proj-mark" style="background:#6c3aa6"></span>
+                    <div><div class="op-proj-name">whisperanchor</div><div class="op-proj-sub">memory svc · neo4j + redis</div></div>
+                  </div>
+                </td>
+                <td><span class="pill amber"><span class="op-dot is-amber"></span>deploying</span></td>
+                <td><code>feat/embedding-cache</code></td>
+                <td><span class="pill amber">running</span></td>
+                <td><span class="op-ns">dev</span></td>
+                <td class="op-muted">just now</td>
+                <td class="op-actions">
+                  <button class="ghost icon-btn">Logs</button>
+                  <button class="ghost icon-btn">⋯</button>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="op-proj"><span class="op-proj-mark" style="background:#1f7a3a"></span>
+                    <div><div class="op-proj-name">urchinspike</div><div class="op-proj-sub">scope router</div></div>
+                  </div>
+                </td>
+                <td><span class="pill green"><span class="op-dot is-green"></span>running</span></td>
+                <td><code>main</code></td>
+                <td><span class="pill green">passing</span></td>
+                <td><span class="op-ns">dev</span></td>
+                <td class="op-muted">yesterday</td>
+                <td class="op-actions">
+                  <button class="ghost icon-btn">Logs</button>
+                  <button class="ghost icon-btn">⋯</button>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="op-proj"><span class="op-proj-mark" style="background:#9c2a25"></span>
+                    <div><div class="op-proj-name">lobechat</div><div class="op-proj-sub">apps/lobechat · port 3210</div></div>
+                  </div>
+                </td>
+                <td><span class="pill red"><span class="op-dot is-red"></span>crashloop</span></td>
+                <td><code>main</code></td>
+                <td><span class="pill green">passing</span></td>
+                <td><span class="op-ns">apps</span></td>
+                <td class="op-muted">3d ago</td>
+                <td class="op-actions">
+                  <button class="ghost icon-btn">Logs</button>
+                  <button class="ghost icon-btn">⋯</button>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="op-proj"><span class="op-proj-mark" style="background:#74716b"></span>
+                    <div><div class="op-proj-name">minio</div><div class="op-proj-sub">object storage</div></div>
+                  </div>
+                </td>
+                <td><span class="pill">stopped</span></td>
+                <td><code>—</code></td>
+                <td><span class="pill">—</span></td>
+                <td><span class="op-ns">apps</span></td>
+                <td class="op-muted">2w ago</td>
+                <td class="op-actions">
+                  <button class="ghost icon-btn">Start</button>
+                  <button class="ghost icon-btn">⋯</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Detail card for the selected project (whisperanchor) -->
+        <div class="op-detail">
+          <div class="op-detail-head">
+            <div>
+              <div class="op-detail-name"><span class="op-proj-mark" style="background:#6c3aa6"></span> whisperanchor</div>
+              <div class="op-detail-sub">memory svc · <code>feat/embedding-cache</code> · deploying to <span class="op-ns">dev</span></div>
+            </div>
+            <div class="op-detail-actions">
+              <button class="ghost">Open in editor</button>
+              <button class="ghost">Cancel deploy</button>
+              <button class="primary-ghost">Promote to prod</button>
+            </div>
+          </div>
+
+          <div class="op-detail-grid">
+            <div class="card">
+              <div class="op-card-label">Services</div>
+              <ul class="op-svc-list">
+                <li><span class="op-dot is-green"></span> api <code>:8080</code> <span class="op-muted">3/3 pods</span></li>
+                <li><span class="op-dot is-green"></span> worker <span class="op-muted">2/2 pods</span></li>
+                <li><span class="op-dot is-amber"></span> indexer <span class="op-muted">rolling 1/2 pods</span></li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="op-card-label">Dependencies</div>
+              <ul class="op-svc-list">
+                <li><span class="op-dot is-green"></span> postgresql.dev <code>192.168.1.143:5432</code></li>
+                <li><span class="op-dot is-green"></span> redis.dev <code>192.168.1.89:6379</code></li>
+                <li><span class="op-dot is-green"></span> neo4j.dev <code>192.168.1.65:7687</code></li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="op-card-label">Recent deploys</div>
+              <ul class="op-deploy-list">
+                <li><span class="pill amber">deploying</span> <span class="op-muted">just now · feat/embedding-cache</span></li>
+                <li><span class="pill green">success</span> <span class="op-muted">5h ago · main · v0.5.2</span></li>
+                <li><span class="pill green">success</span> <span class="op-muted">yesterday · main · v0.5.1</span></li>
+                <li><span class="pill red">failed</span> <span class="op-muted">2d ago · feat/relations · build error</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="op-log">
+            <div class="op-log-head">
+              <div class="op-log-title">Live logs <span class="pill blue">streaming</span></div>
+              <div class="op-log-tabs">
+                <button class="op-tab is-active">api</button>
+                <button class="op-tab">worker</button>
+                <button class="op-tab">indexer</button>
+              </div>
+            </div>
+            <pre class="op-log-body"><span class="op-log-line"><span class="op-log-ts">15:42:01</span> <span class="op-log-lvl op-lvl-info">INFO</span>  starting embedding-cache migration (batch 1/12)</span>
+<span class="op-log-line"><span class="op-log-ts">15:42:03</span> <span class="op-log-lvl op-lvl-info">INFO</span>  prewarm hit: 8423 / 8500 anchors</span>
+<span class="op-log-line"><span class="op-log-ts">15:42:04</span> <span class="op-log-lvl op-lvl-warn">WARN</span>  neo4j relation `RELATES_TO` missing index, falling back to scan</span>
+<span class="op-log-line"><span class="op-log-ts">15:42:06</span> <span class="op-log-lvl op-lvl-info">INFO</span>  POST /api/anchor/remember 201 12ms</span>
+<span class="op-log-line"><span class="op-log-ts">15:42:08</span> <span class="op-log-lvl op-lvl-info">INFO</span>  POST /api/anchor/search 200 38ms</span>
+<span class="op-log-line"><span class="op-log-ts">15:42:09</span> <span class="op-log-lvl op-lvl-err">ERROR</span> indexer pod-1: SIGTERM received, draining queue (47 pending)</span>
+<span class="op-log-line"><span class="op-log-ts">15:42:10</span> <span class="op-log-lvl op-lvl-info">INFO</span>  rollout: 2/3 ready</span></pre>
+          </div>
+        </div>
+
+        <!-- ===================================================== -->
+        <!-- Design System Library                                  -->
+        <!-- ===================================================== -->
+        <div class="ds-divider">
+          <span>Design system library</span>
+        </div>
+
+        <p class="ds-lede">Every primitive available in <code>design-system.css</code>. Switch themes from the top-right dropdown to see how tokens cascade.</p>
+
+        <!-- Tokens · color swatches -->
+        <h3 class="ds-h3">Tokens · Surfaces</h3>
+        <div class="ds-swatch-grid">
+          <div class="ds-swatch"><div class="ds-chip" style="background:var(--bg-app)"></div><div>--bg-app</div></div>
+          <div class="ds-swatch"><div class="ds-chip" style="background:var(--bg-panel)"></div><div>--bg-panel</div></div>
+          <div class="ds-swatch"><div class="ds-chip" style="background:var(--bg-subtle)"></div><div>--bg-subtle</div></div>
+          <div class="ds-swatch"><div class="ds-chip" style="background:var(--bg-muted)"></div><div>--bg-muted</div></div>
+          <div class="ds-swatch"><div class="ds-chip" style="background:var(--bg-elevated)"></div><div>--bg-elevated</div></div>
+          <div class="ds-swatch"><div class="ds-chip" style="background:var(--border)"></div><div>--border</div></div>
+          <div class="ds-swatch"><div class="ds-chip" style="background:var(--border-strong)"></div><div>--border-strong</div></div>
+          <div class="ds-swatch"><div class="ds-chip" style="background:var(--border-soft)"></div><div>--border-soft</div></div>
+        </div>
+
+        <h3 class="ds-h3">Tokens · Text</h3>
+        <div class="ds-text-grid">
+          <div style="color:var(--text-strong);font-weight:600">text-strong — Display &amp; titles</div>
+          <div style="color:var(--text)">text — Body copy at this is the default</div>
+          <div style="color:var(--text-muted)">text-muted — Secondary information</div>
+          <div style="color:var(--text-soft)">text-soft — Tertiary metadata</div>
+          <div style="color:var(--text-faint)">text-faint — Placeholders &amp; hints</div>
+        </div>
+
+        <h3 class="ds-h3">Tokens · Accent &amp; selection</h3>
+        <div class="ds-swatch-grid">
+          <div class="ds-swatch"><div class="ds-chip" style="background:var(--accent)"></div><div>--accent</div></div>
+          <div class="ds-swatch"><div class="ds-chip" style="background:var(--accent-strong)"></div><div>--accent-strong</div></div>
+          <div class="ds-swatch"><div class="ds-chip" style="background:var(--accent-soft)"></div><div>--accent-soft</div></div>
+          <div class="ds-swatch"><div class="ds-chip" style="background:var(--accent-tint)"></div><div>--accent-tint</div></div>
+          <div class="ds-swatch"><div class="ds-chip" style="background:var(--selected)"></div><div>--selected</div></div>
+          <div class="ds-swatch"><div class="ds-chip" style="background:var(--selected-soft)"></div><div>--selected-soft</div></div>
+        </div>
+
+        <h3 class="ds-h3">Tokens · Semantic</h3>
+        <div class="ds-swatch-grid">
+          <div class="ds-swatch"><div class="ds-chip" style="background:var(--green)"></div><div>--green</div></div>
+          <div class="ds-swatch"><div class="ds-chip" style="background:var(--blue)"></div><div>--blue</div></div>
+          <div class="ds-swatch"><div class="ds-chip" style="background:var(--purple)"></div><div>--purple</div></div>
+          <div class="ds-swatch"><div class="ds-chip" style="background:var(--amber)"></div><div>--amber</div></div>
+          <div class="ds-swatch"><div class="ds-chip" style="background:var(--red)"></div><div>--red</div></div>
+        </div>
+
+        <h3 class="ds-h3">Tokens · Shadows</h3>
+        <div class="ds-shadow-grid">
+          <div class="ds-shadow-cell"><div class="ds-shadow-box" style="box-shadow:var(--shadow-xs)">xs</div></div>
+          <div class="ds-shadow-cell"><div class="ds-shadow-box" style="box-shadow:var(--shadow-sm)">sm</div></div>
+          <div class="ds-shadow-cell"><div class="ds-shadow-box" style="box-shadow:var(--shadow-md)">md</div></div>
+          <div class="ds-shadow-cell"><div class="ds-shadow-box" style="box-shadow:var(--shadow-lg)">lg</div></div>
+        </div>
+
+        <h3 class="ds-h3">Tokens · Radii</h3>
+        <div class="ds-radii">
+          <div class="ds-radius" style="border-radius:var(--radius-sm)">8 (sm)</div>
+          <div class="ds-radius" style="border-radius:var(--radius)">12 (md)</div>
+          <div class="ds-radius" style="border-radius:var(--radius-lg)">16 (lg)</div>
+          <div class="ds-radius" style="border-radius:var(--radius-pill);padding-inline:18px">pill</div>
+        </div>
+
+        <h3 class="ds-h3">Typography</h3>
+        <div class="card">
+          <div style="font-family:var(--serif);font-size:28px;color:var(--text-strong);letter-spacing:-0.02em;line-height:1.15;margin-bottom:4px">Source Serif — editorial moments</div>
+          <div style="font-family:var(--serif);font-size:18px;color:var(--text-muted);margin-bottom:14px">A warm transitional serif, great for blog post hero or empty-state copy.</div>
+          <div style="font-size:14px;color:var(--text);margin-bottom:4px">Inter / system — product UI body copy at 13.5px default</div>
+          <div style="font-size:12.5px;color:var(--text-muted);margin-bottom:14px">Use 12.5px for secondary rows, 11px–11.5px for label-uppercase</div>
+          <div style="font-family:var(--mono);font-size:12px;color:var(--text-muted)">SF Mono — for code &amp; tabular data &amp; logs</div>
+        </div>
+
+        <!-- Buttons -->
+        <h3 class="ds-h3">Buttons</h3>
+        <div class="card">
+          <div class="ds-row">
+            <button class="primary">Primary</button>
+            <button class="primary-ghost">Primary ghost</button>
+            <button>Default</button>
+            <button class="ghost">Ghost</button>
+            <button class="subtle">Subtle</button>
+            <button class="ghost is-success-flash">Saved ✓</button>
+            <button disabled>Disabled</button>
+            <button class="icon-btn" data-tooltip="With tooltip">i</button>
+          </div>
+        </div>
+
+        <!-- Form controls -->
+        <h3 class="ds-h3">Form controls</h3>
+        <div class="ds-form-grid">
+          <label class="ds-field">
+            <span class="ds-label">Project name</span>
+            <input placeholder="my-awesome-service" />
+          </label>
+          <label class="ds-field">
+            <span class="ds-label">Namespace</span>
+            <select>
+              <option>dev</option><option>prod</option><option>apps</option>
+            </select>
+          </label>
+          <label class="ds-field" style="grid-column:1/-1">
+            <span class="ds-label">Description</span>
+            <textarea rows="3" placeholder="Optional — describe what this project does"></textarea>
+          </label>
+
+          <div class="ds-field">
+            <span class="ds-label">Checkboxes</span>
+            <div class="ds-row" style="gap:14px">
+              <label class="ds-inline"><input type="checkbox" class="od-check" checked> Auto-deploy on push</label>
+              <label class="ds-inline"><input type="checkbox" class="od-check"> Promote to prod on tag</label>
+              <label class="ds-inline"><input type="checkbox" class="od-check" disabled> Disabled option</label>
+            </div>
+          </div>
+
+          <div class="ds-field">
+            <span class="ds-label">Radio group</span>
+            <div class="ds-row" style="gap:14px">
+              <label class="ds-inline"><input type="radio" class="od-radio" name="ex-radio" checked> Free</label>
+              <label class="ds-inline"><input type="radio" class="od-radio" name="ex-radio"> Pro</label>
+              <label class="ds-inline"><input type="radio" class="od-radio" name="ex-radio"> Team</label>
+            </div>
+          </div>
+
+          <div class="ds-field">
+            <span class="ds-label">Switches</span>
+            <div class="ds-row" style="gap:14px">
+              <label class="ds-inline"><span class="switch"><input type="checkbox" checked><span class="switch-slider"></span></span> Telemetry</label>
+              <label class="ds-inline"><span class="switch"><input type="checkbox"><span class="switch-slider"></span></span> Beta features</label>
+            </div>
+          </div>
+
+          <div class="ds-field">
+            <span class="ds-label">Segmented control</span>
+            <div class="segmented">
+              <button class="is-active">Day</button>
+              <button>Week</button>
+              <button>Month</button>
+              <button>All time</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pills, chips, badges -->
+        <h3 class="ds-h3">Pills, chips, kbd</h3>
+        <div class="card">
+          <div class="ds-row">
+            <span class="pill">Idle</span>
+            <span class="pill green">Ready</span>
+            <span class="pill blue">Running</span>
+            <span class="pill purple">Queued</span>
+            <span class="pill amber">Pending</span>
+            <span class="pill red">Failed</span>
+            <span class="pill accent">Beta</span>
+          </div>
+          <div class="ds-row" style="margin-top:12px">
+            <span class="chip">main <button>×</button></span>
+            <span class="chip">env:prod <button>×</button></span>
+            <span class="chip">team:platform <button>×</button></span>
+            <span class="chip">feature-flag:new-ui <button>×</button></span>
+          </div>
+          <div class="ds-row" style="margin-top:12px;color:var(--text-muted);font-size:12.5px">
+            Press <kbd>⌘</kbd>+<kbd>K</kbd> to open the command palette, <kbd>?</kbd> for help.
+          </div>
+        </div>
+
+        <!-- Alerts -->
+        <h3 class="ds-h3">Alerts</h3>
+        <div style="display:grid;gap:8px">
+          <div class="alert info">
+            <span class="alert-icon">i</span>
+            <div><div class="alert-title">Heads up</div>A new daemon version (v0.8.0) is available. Restart any time to upgrade.</div>
+            <button class="ghost icon-btn">Restart</button>
+          </div>
+          <div class="alert success">
+            <span class="alert-icon">✓</span>
+            <div><div class="alert-title">Promotion succeeded</div><code>whisperanchor v0.5.3</code> is now live in <span class="op-ns">prod</span>.</div>
+            <button class="ghost icon-btn">Dismiss</button>
+          </div>
+          <div class="alert warning">
+            <span class="alert-icon">!</span>
+            <div><div class="alert-title">CPU pressure</div>Cluster utilization is at 84%. Consider scheduling deploys outside peak hours.</div>
+            <button class="ghost icon-btn">View</button>
+          </div>
+          <div class="alert danger">
+            <span class="alert-icon">×</span>
+            <div><div class="alert-title">Deploy failed</div><code>lobechat</code> crashed 3 times in 5 minutes — rolling back to the last good revision.</div>
+            <button class="ghost icon-btn">Logs</button>
+          </div>
+        </div>
+
+        <!-- Progress, skeleton, key-value -->
+        <h3 class="ds-h3">Progress, skeleton, key-value</h3>
+        <div class="ds-pair-grid">
+          <div class="card">
+            <div class="op-card-label">Build progress</div>
+            <div style="display:grid;gap:14px">
+              <div>
+                <div class="ds-progress-row"><span>api</span><span class="op-muted">82%</span></div>
+                <div class="progress"><div class="progress-bar" style="width:82%"></div></div>
+              </div>
+              <div>
+                <div class="ds-progress-row"><span>worker</span><span class="op-muted">100%</span></div>
+                <div class="progress green"><div class="progress-bar" style="width:100%"></div></div>
+              </div>
+              <div>
+                <div class="ds-progress-row"><span>indexer</span><span class="op-muted">42% · slow</span></div>
+                <div class="progress amber"><div class="progress-bar" style="width:42%"></div></div>
+              </div>
+              <div>
+                <div class="ds-progress-row"><span>migrator</span><span class="op-muted">0% · failed</span></div>
+                <div class="progress red"><div class="progress-bar" style="width:8%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="op-card-label">Skeleton (loading)</div>
+            <div style="display:grid;gap:8px">
+              <div class="skeleton" style="height:14px;width:60%"></div>
+              <div class="skeleton" style="height:10px;width:90%"></div>
+              <div class="skeleton" style="height:10px;width:75%"></div>
+              <div class="skeleton" style="height:10px;width:50%"></div>
+              <div style="display:flex;gap:8px;margin-top:8px">
+                <div class="skeleton" style="height:40px;width:40px;border-radius:999px"></div>
+                <div style="flex:1;display:grid;gap:6px">
+                  <div class="skeleton" style="height:11px;width:40%"></div>
+                  <div class="skeleton" style="height:9px;width:70%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="op-card-label">Key-value list</div>
+            <dl class="kv">
+              <dt>Image</dt><dd><code>192.168.1.71:5000/whisperanchor:v0.5.3</code></dd>
+              <dt>Replicas</dt><dd>3 / 3 ready</dd>
+              <dt>Namespace</dt><dd><span class="op-ns">prod</span></dd>
+              <dt>Owner</dt><dd>antoine@</dd>
+              <dt>Last deploy</dt><dd>2 hours ago</dd>
+              <dt>Health</dt><dd><span class="pill green">passing</span></dd>
+            </dl>
+          </div>
+        </div>
+
+        <!-- Avatars, tooltips, modals, toasts -->
+        <h3 class="ds-h3">Avatars, tooltips, dialogs</h3>
+        <div class="ds-pair-grid">
+          <div class="card">
+            <div class="op-card-label">Avatars</div>
+            <div class="ds-row">
+              <span class="avatar">AM</span>
+              <span class="avatar accent">JD</span>
+              <span class="avatar green">SK</span>
+              <span class="avatar blue">RP</span>
+              <span class="avatar purple">LN</span>
+            </div>
+            <div class="op-card-label" style="margin-top:14px">Stack</div>
+            <div class="avatar-stack">
+              <span class="avatar">AM</span>
+              <span class="avatar accent">JD</span>
+              <span class="avatar green">SK</span>
+              <span class="avatar blue">RP</span>
+              <span class="avatar" style="background:var(--bg-subtle);color:var(--text-muted)">+4</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="op-card-label">Tooltips</div>
+            <div class="ds-row">
+              <button class="ghost" data-tooltip="Restart all pods">Restart</button>
+              <button class="ghost" data-tooltip="Roll back to previous revision">Rollback</button>
+              <button class="ghost" data-tooltip="Open in your editor (⌘⇧E)">Open in editor</button>
+              <span class="pill blue" data-tooltip="K8s reports all 3 pods ready">3/3 pods</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="op-card-label">Modal &amp; toast</div>
+            <div class="ds-row">
+              <button class="primary" onclick="document.getElementById('demo-modal').style.display='grid'">Open modal</button>
+              <button class="ghost" onclick="window.spawnToast('Project promoted to prod', 'success')">Trigger toast</button>
+              <button class="ghost" onclick="window.spawnToast('Failed to reach daemon', 'danger')">Trigger error</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Empty state -->
+        <h3 class="ds-h3">Empty state</h3>
+        <div class="card ds-empty">
+          <div class="ds-empty-mark">
+            <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><rect x="18" y="5" width="9" height="9" rx="1.5"/><rect x="5" y="18" width="9" height="9" rx="1.5"/><rect x="18" y="18" width="9" height="9" rx="1.5"/></svg>
+          </div>
+          <div class="ds-empty-title">No worktrees yet</div>
+          <div class="ds-empty-desc">Create a worktree to work on a feature branch in isolation without touching your main checkout.</div>
+          <div class="ds-row" style="justify-content:center;margin-top:14px">
+            <button class="primary">Create worktree</button>
+            <button class="ghost">Read the docs</button>
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <!-- Demo modal (hidden by default) -->
+  <div id="demo-modal" class="modal-overlay" style="display:none" onclick="if(event.target===this)this.style.display='none'">
+    <div class="modal">
+      <div class="modal-title">Promote whisperanchor to prod?</div>
+      <p class="modal-desc">This will roll out <code>v0.5.3</code> to the production cluster. The current prod revision will be retained for instant rollback.</p>
+
+      <dl class="kv">
+        <dt>From</dt><dd><span class="op-ns">dev</span> · v0.5.3 · 12 min ago</dd>
+        <dt>To</dt><dd><span class="op-ns">prod</span> · was v0.5.1</dd>
+        <dt>Strategy</dt><dd>Rolling update · max-surge 1</dd>
+      </dl>
+
+      <label class="ds-inline" style="margin-top:14px"><input type="checkbox" class="od-check"> Notify #deploys on Slack</label>
+
+      <div class="modal-foot">
+        <button class="ghost" onclick="document.getElementById('demo-modal').style.display='none'">Cancel</button>
+        <button class="primary" onclick="document.getElementById('demo-modal').style.display='none';window.spawnToast('Promotion started', 'success')">Promote</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast container (filled by spawnToast) -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script>
+    // Theme switcher — sets <html data-theme="...">
+    const picker = document.getElementById('theme-picker');
+    const saved = localStorage.getItem('op-theme');
+    if (saved) { document.documentElement.setAttribute('data-theme', saved); picker.value = saved; }
+    picker.addEventListener('change', () => {
+      const v = picker.value;
+      if (v) document.documentElement.setAttribute('data-theme', v);
+      else   document.documentElement.removeAttribute('data-theme');
+      localStorage.setItem('op-theme', v);
+    });
+
+    // Toast — auto-dismiss after 3s
+    window.spawnToast = function (text, kind) {
+      const el = document.createElement('div');
+      el.className = 'toast' + (kind ? ' ' + kind : '');
+      el.textContent = text;
+      document.getElementById('toast-container').appendChild(el);
+      setTimeout(() => { el.style.transition = 'opacity 200ms'; el.style.opacity = '0'; setTimeout(() => el.remove(), 220); }, 2800);
+    };
+  </script>
+</body>
+</html>

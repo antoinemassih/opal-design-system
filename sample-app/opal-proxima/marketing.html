@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Opal Proxima — the control plane for your homelab</title>
+  <link rel="stylesheet" href="../../design-system/design-system.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="mk-body">
+
+  <!-- Top nav -->
+  <header class="mk-nav">
+    <a href="marketing.html" class="mk-brand">
+      <span class="mk-brand-mark"></span>
+      <span class="mk-brand-text">Opal Proxima</span>
+    </a>
+    <nav class="mk-nav-links">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#docs">Docs</a>
+      <a href="#changelog">Changelog</a>
+    </nav>
+    <div class="ds-row">
+      <select id="theme-picker" style="width:auto" title="Theme">
+        <option value="">Warm</option>
+        <option value="dark">Warm dark</option>
+        <option value="slate">Slate</option>
+        <option value="forest">Forest</option>
+        <option value="plum">Plum</option>
+        <option value="midnight">Midnight</option>
+      </select>
+      <a href="index.html" class="ds-inline" style="text-decoration:none;color:var(--text-muted);font-size:13px">Sign in</a>
+      <a href="index.html"><button class="primary">Start free</button></a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="mk-hero">
+    <div class="mk-eyebrow">
+      <span class="pill accent">v0.7.0</span>
+      <span>Streaming logs, multi-cluster, and a redesigned worktree board</span>
+      <a href="#changelog">read more →</a>
+    </div>
+
+    <h1 class="mk-h1">A control plane for the<br/>servers under your desk.</h1>
+
+    <p class="mk-lede">
+      Opal Proxima turns a Proxmox + k3s homelab into a real platform.
+      Push to <code>main</code>, get a preview URL. Tag a release, ship to prod.
+      All without leaving your terminal — or your bedroom.
+    </p>
+
+    <div class="mk-cta">
+      <a href="index.html"><button class="primary">Start free</button></a>
+      <button class="ghost">Watch the 90-second tour →</button>
+    </div>
+
+    <div class="mk-trust">
+      <span class="op-muted">Trusted by people who run their own infra</span>
+      <div class="avatar-stack">
+        <span class="avatar accent">AM</span>
+        <span class="avatar green">JD</span>
+        <span class="avatar blue">SK</span>
+        <span class="avatar purple">LN</span>
+        <span class="avatar">+2.4k</span>
+      </div>
+    </div>
+
+    <!-- Inline product screenshot mock -->
+    <div class="mk-screenshot">
+      <div class="mk-window">
+        <div class="mk-window-chrome">
+          <span></span><span></span><span></span>
+          <div class="mk-window-title">opal-proxima · Projects</div>
+        </div>
+        <div class="mk-window-body">
+          <div class="mk-mini-table">
+            <div class="mk-mini-row">
+              <span class="op-proj-mark" style="background:var(--accent)"></span>
+              <div><div class="op-proj-name">open-design</div><div class="op-proj-sub">apps/web · port 7456</div></div>
+              <span class="pill green"><span class="op-dot is-green"></span>running</span>
+              <code class="op-muted">main</code>
+              <span class="op-muted">2h ago</span>
+            </div>
+            <div class="mk-mini-row">
+              <span class="op-proj-mark" style="background:var(--purple)"></span>
+              <div><div class="op-proj-name">whisperanchor</div><div class="op-proj-sub">memory svc</div></div>
+              <span class="pill amber"><span class="op-dot is-amber"></span>deploying</span>
+              <code class="op-muted">feat/embedding-cache</code>
+              <span class="op-muted">just now</span>
+            </div>
+            <div class="mk-mini-row">
+              <span class="op-proj-mark" style="background:var(--blue)"></span>
+              <div><div class="op-proj-name">unperfect-api</div><div class="op-proj-sub">strapi · port 1337</div></div>
+              <span class="pill green"><span class="op-dot is-green"></span>running</span>
+              <code class="op-muted">main</code>
+              <span class="op-muted">5h ago</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature grid -->
+  <section class="mk-section" id="features">
+    <div class="mk-section-eyebrow">Why it's different</div>
+    <h2 class="mk-h2">Built for the way you actually deploy.</h2>
+
+    <div class="mk-feature-grid">
+      <article class="mk-feature">
+        <div class="mk-feature-icon" style="background:var(--accent-tint);color:var(--accent)">↻</div>
+        <h3>Push to deploy</h3>
+        <p>Every push to <code>main</code> rolls a new preview. Tag a version, it lands in prod. No YAML babysitting.</p>
+      </article>
+      <article class="mk-feature">
+        <div class="mk-feature-icon" style="background:var(--blue-bg);color:var(--blue)">⌘</div>
+        <h3>Keyboard-first</h3>
+        <p><kbd>⌘K</kbd> opens the command palette. Jump anywhere, restart anything, promote anything, in three keystrokes.</p>
+      </article>
+      <article class="mk-feature">
+        <div class="mk-feature-icon" style="background:var(--green-bg);color:var(--green)">⛁</div>
+        <h3>Real databases</h3>
+        <p>Postgres, Redis, Neo4j, MinIO — wired in as K8s services. Pull credentials with <code>op env</code>, the same as in prod.</p>
+      </article>
+      <article class="mk-feature">
+        <div class="mk-feature-icon" style="background:var(--purple-bg);color:var(--purple)">⌥</div>
+        <h3>Worktrees in seconds</h3>
+        <p>Spin a branch in its own container, with its own DB schema, its own preview URL. Tear it down when you're done.</p>
+      </article>
+      <article class="mk-feature">
+        <div class="mk-feature-icon" style="background:var(--amber-bg);color:var(--amber)">⚡</div>
+        <h3>Live everything</h3>
+        <p>Logs, metrics, deploy status — streaming. No refresh button anywhere in the app.</p>
+      </article>
+      <article class="mk-feature">
+        <div class="mk-feature-icon" style="background:var(--red-bg);color:var(--red)">✕</div>
+        <h3>Boring on purpose</h3>
+        <p>No service mesh you didn't ask for. No 14-step onboarding. Just <code>op deploy</code>.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Quote -->
+  <section class="mk-quote">
+    <div class="mk-quote-body">
+      <span style="font-family:var(--serif);font-size:48px;color:var(--accent);line-height:1">"</span>
+      <p>
+        I used to spend a Sunday a month untangling my homelab. Now I just deploy
+        and forget. The worktree-per-branch flow is the part I didn't know I needed.
+      </p>
+      <div class="ds-row" style="margin-top:18px">
+        <span class="avatar accent" style="width:36px;height:36px">JD</span>
+        <div>
+          <div style="font-weight:600;color:var(--text-strong)">Jane Doe</div>
+          <div class="op-muted" style="font-size:12.5px">platform engineer · runs 24 services from a NUC</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="mk-section" id="pricing">
+    <div class="mk-section-eyebrow">Pricing</div>
+    <h2 class="mk-h2">Pay for the cluster you have, not the seats you don't.</h2>
+
+    <div class="mk-pricing">
+      <article class="mk-tier">
+        <div class="mk-tier-name">Solo</div>
+        <div class="mk-tier-price">$0<span>/month</span></div>
+        <div class="mk-tier-sub">For one developer, one cluster.</div>
+        <button class="ghost mk-tier-cta">Start free</button>
+        <ul class="mk-tier-list">
+          <li>✓ Up to 5 projects</li>
+          <li>✓ 1 cluster</li>
+          <li>✓ 7-day log retention</li>
+          <li>✓ Community Discord</li>
+        </ul>
+      </article>
+
+      <article class="mk-tier is-featured">
+        <div class="pill accent" style="position:absolute;top:-10px;left:50%;transform:translateX(-50%)">Most popular</div>
+        <div class="mk-tier-name">Team</div>
+        <div class="mk-tier-price">$19<span>/user / month</span></div>
+        <div class="mk-tier-sub">For small teams running real infra.</div>
+        <button class="primary mk-tier-cta">Start 14-day trial</button>
+        <ul class="mk-tier-list">
+          <li>✓ Unlimited projects</li>
+          <li>✓ 3 clusters</li>
+          <li>✓ 30-day log retention</li>
+          <li>✓ SSO &amp; SCIM</li>
+          <li>✓ Audit log</li>
+          <li>✓ Email support</li>
+        </ul>
+      </article>
+
+      <article class="mk-tier">
+        <div class="mk-tier-name">Enterprise</div>
+        <div class="mk-tier-price">Custom</div>
+        <div class="mk-tier-sub">For real homelabs (or actual datacenters).</div>
+        <button class="ghost mk-tier-cta">Talk to us</button>
+        <ul class="mk-tier-list">
+          <li>✓ Everything in Team</li>
+          <li>✓ Unlimited clusters</li>
+          <li>✓ 1-year log retention</li>
+          <li>✓ On-prem control plane</li>
+          <li>✓ Custom SLAs</li>
+          <li>✓ Dedicated Slack channel</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="mk-final-cta">
+    <h2 class="mk-h2" style="margin:0 0 14px">Your servers are waiting.</h2>
+    <p class="mk-lede" style="margin:0 0 22px">Free for solo developers. No credit card. <code>op init</code> and you're shipping in under a minute.</p>
+    <div class="mk-cta" style="justify-content:center">
+      <a href="index.html"><button class="primary">Start free</button></a>
+      <button class="ghost">Read the docs</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="mk-footer">
+    <div>
+      <div class="mk-brand" style="margin-bottom:10px">
+        <span class="mk-brand-mark"></span>
+        <span class="mk-brand-text">Opal Proxima</span>
+      </div>
+      <div class="op-muted" style="font-size:12.5px;max-width:280px">A control plane for the servers under your desk. Built in a homelab, for homelabs.</div>
+    </div>
+    <div>
+      <div class="op-card-label">Product</div>
+      <ul class="mk-foot-list"><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#changelog">Changelog</a></li><li><a href="#">Roadmap</a></li></ul>
+    </div>
+    <div>
+      <div class="op-card-label">Developers</div>
+      <ul class="mk-foot-list"><li><a href="#">Docs</a></li><li><a href="#">CLI reference</a></li><li><a href="#">API</a></li><li><a href="#">GitHub</a></li></ul>
+    </div>
+    <div>
+      <div class="op-card-label">Company</div>
+      <ul class="mk-foot-list"><li><a href="#">About</a></li><li><a href="#">Blog</a></li><li><a href="#">Security</a></li><li><a href="#">Contact</a></li></ul>
+    </div>
+  </footer>
+
+  <script>
+    // Theme picker (standalone — no app shell on this page)
+    const picker = document.getElementById('theme-picker');
+    const saved = localStorage.getItem('op-theme');
+    if (saved !== null) { if (saved) document.documentElement.setAttribute('data-theme', saved); picker.value = saved; }
+    picker.addEventListener('change', () => {
+      const v = picker.value;
+      if (v) document.documentElement.setAttribute('data-theme', v);
+      else   document.documentElement.removeAttribute('data-theme');
+      localStorage.setItem('op-theme', v);
+    });
+  </script>
+</body>
+</html>

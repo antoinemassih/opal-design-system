@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Open Design — design system preview</title>
+  <link rel="stylesheet" href="./design-system.css" />
+  <style>
+    main { max-width: 880px; margin: 0 auto; padding: 32px; }
+    h1   { font-size: 22px; font-weight: 600; color: var(--text-strong); margin: 0 0 4px; letter-spacing: -0.01em; }
+    h2   { font-size: 12px; font-weight: 600; color: var(--text-faint); text-transform: uppercase; letter-spacing: 0.08em; margin: 32px 0 12px; }
+    .lede { color: var(--text-muted); margin: 0 0 24px; }
+    .row  { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .swatch { width: 56px; height: 56px; border-radius: var(--radius-sm); border: 1px solid var(--border); }
+    .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 12px; }
+    .swatch-cell { font-size: 11px; color: var(--text-muted); }
+    .swatch-cell code { display: block; margin-top: 6px; font-size: 10.5px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .theme-toggle { position: fixed; top: 16px; right: 16px; }
+  </style>
+</head>
+<body>
+  <button class="ghost theme-toggle" onclick="document.documentElement.toggleAttribute('data-theme-dark'); document.documentElement.setAttribute('data-theme', document.documentElement.hasAttribute('data-theme-dark') ? 'dark' : 'light')">Toggle theme</button>
+
+  <main>
+    <h1>Open Design — design system</h1>
+    <p class="lede">Neutral warm-paper workspace, terracotta primary action, separate blue selection indicator. Extracted from <code>apps/web/src/index.css</code>.</p>
+
+    <h2>Surfaces</h2>
+    <div class="swatch-grid">
+      <div class="swatch-cell"><div class="swatch" style="background:var(--bg-app)"></div>--bg-app<code>#faf9f7</code></div>
+      <div class="swatch-cell"><div class="swatch" style="background:var(--bg-panel)"></div>--bg-panel<code>#ffffff</code></div>
+      <div class="swatch-cell"><div class="swatch" style="background:var(--bg-subtle)"></div>--bg-subtle<code>#eef1f5</code></div>
+      <div class="swatch-cell"><div class="swatch" style="background:var(--bg-muted)"></div>--bg-muted<code>#e4e8ef</code></div>
+    </div>
+
+    <h2>Accent &amp; selection</h2>
+    <div class="swatch-grid">
+      <div class="swatch-cell"><div class="swatch" style="background:var(--accent)"></div>--accent<code>#c96442</code></div>
+      <div class="swatch-cell"><div class="swatch" style="background:var(--accent-tint)"></div>--accent-tint</div>
+      <div class="swatch-cell"><div class="swatch" style="background:var(--selected)"></div>--selected<code>#2563eb</code></div>
+    </div>
+
+    <h2>Buttons</h2>
+    <div class="row">
+      <button class="primary">Create</button>
+      <button class="primary-ghost">Primary ghost</button>
+      <button>Default</button>
+      <button class="ghost">Ghost</button>
+      <button class="subtle">Subtle</button>
+      <button class="ghost is-success-flash">Saved ✓</button>
+      <button disabled>Disabled</button>
+    </div>
+
+    <h2>Inputs</h2>
+    <div class="grid-2">
+      <input placeholder="Type a name…" />
+      <select><option>Neutral Modern</option><option>Warm Editorial</option></select>
+      <textarea rows="3" placeholder="Describe what you want to build…"></textarea>
+      <div class="od-select">
+        <button class="od-select-trigger" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.getAttribute('aria-expanded')==='true'?'false':'true'); this.parentElement.querySelector('.od-select-menu').style.display = this.getAttribute('aria-expanded')==='true' ? 'block' : 'none'">
+          <span class="od-select-value">web-prototype · default</span>
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 5 6 8 9 5"/></svg>
+        </button>
+        <div class="od-select-menu inline" style="display:none">
+          <div class="od-select-group-label">Prototype</div>
+          <button class="od-select-option selected"><span class="od-select-option-label">web-prototype</span><span class="od-select-option-check">✓</span></button>
+          <button class="od-select-option"><span class="od-select-option-label">saas-landing</span><span class="od-select-option-check">✓</span></button>
+          <button class="od-select-option"><span class="od-select-option-label">dashboard</span><span class="od-select-option-check">✓</span></button>
+          <div class="od-select-group-label">Deck</div>
+          <button class="od-select-option"><span class="od-select-option-label">simple-deck</span><span class="od-select-option-check">✓</span></button>
+        </div>
+      </div>
+    </div>
+
+    <h2>Status pills</h2>
+    <div class="row">
+      <span class="pill green">Ready</span>
+      <span class="pill blue">Running</span>
+      <span class="pill purple">Queued</span>
+      <span class="pill amber">Pending</span>
+      <span class="pill red">Failed</span>
+      <span class="pill accent">Beta</span>
+      <span class="pill">Idle</span>
+    </div>
+
+    <h2>Surfaces</h2>
+    <div class="grid-2">
+      <div class="panel" style="padding:16px">
+        <div style="font-weight:600;color:var(--text-strong);margin-bottom:4px">Panel</div>
+        <div style="color:var(--text-muted);font-size:12.5px">Flat panel with border, no shadow.</div>
+      </div>
+      <div class="card">
+        <div style="font-weight:600;color:var(--text-strong);margin-bottom:4px">Card</div>
+        <div style="color:var(--text-muted);font-size:12.5px">Same as panel but with <code>--shadow-sm</code>.</div>
+      </div>
+    </div>
+
+    <h2>Typography</h2>
+    <p style="font-family:var(--serif);font-size:20px;color:var(--text-strong);margin:0 0 6px">Source Serif — for editorial moments</p>
+    <p style="margin:0 0 6px">Inter / system — for product UI body copy</p>
+    <p style="font-family:var(--mono);color:var(--text-muted);margin:0">SF Mono — for code &amp; tabular data</p>
+  </main>
+</body>
+</html>

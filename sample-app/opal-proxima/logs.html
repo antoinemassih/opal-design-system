@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Logs · Opal Proxima</title>
+  <link rel="stylesheet" href="../../design-system/design-system.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-page="logs">
+
+<template id="page-content">
+  <div class="lg-shell">
+    <!-- Filter rail -->
+    <aside class="lg-rail">
+      <div class="lg-rail-section">
+        <div class="op-card-label">Search</div>
+        <input placeholder="grep, regex, or message…" />
+        <div class="ds-row" style="margin-top:8px;gap:14px">
+          <label class="ds-inline"><input type="checkbox" class="od-check" checked> regex</label>
+          <label class="ds-inline"><input type="checkbox" class="od-check"> case-sensitive</label>
+        </div>
+      </div>
+
+      <div class="lg-rail-section">
+        <div class="op-card-label">Severity</div>
+        <div style="display:grid;gap:6px">
+          <label class="lg-facet"><span><input type="checkbox" class="od-check" checked> <span class="pill" style="color:var(--text-faint)">TRACE</span></span><span class="op-muted">128</span></label>
+          <label class="lg-facet"><span><input type="checkbox" class="od-check" checked> <span class="pill" style="color:var(--text-muted)">DEBUG</span></span><span class="op-muted">562</span></label>
+          <label class="lg-facet"><span><input type="checkbox" class="od-check" checked> <span class="pill blue">INFO</span></span><span class="op-muted">3,421</span></label>
+          <label class="lg-facet"><span><input type="checkbox" class="od-check" checked> <span class="pill amber">WARN</span></span><span class="op-muted">142</span></label>
+          <label class="lg-facet"><span><input type="checkbox" class="od-check" checked> <span class="pill red">ERROR</span></span><span class="op-muted">37</span></label>
+          <label class="lg-facet"><span><input type="checkbox" class="od-check"> <span class="pill red">FATAL</span></span><span class="op-muted">2</span></label>
+        </div>
+      </div>
+
+      <div class="lg-rail-section">
+        <div class="op-card-label">Service</div>
+        <div style="display:grid;gap:6px">
+          <label class="lg-facet"><span><input type="checkbox" class="od-check" checked> whisperanchor / api</span><span class="op-muted">1,204</span></label>
+          <label class="lg-facet"><span><input type="checkbox" class="od-check" checked> whisperanchor / indexer</span><span class="op-muted">2,108</span></label>
+          <label class="lg-facet"><span><input type="checkbox" class="od-check" checked> open-design / web</span><span class="op-muted">621</span></label>
+          <label class="lg-facet"><span><input type="checkbox" class="od-check"> unperfect-api / strapi</span><span class="op-muted">312</span></label>
+          <label class="lg-facet"><span><input type="checkbox" class="od-check"> lobechat</span><span class="op-muted">47</span></label>
+        </div>
+      </div>
+
+      <div class="lg-rail-section">
+        <div class="op-card-label">Time</div>
+        <div class="segmented" style="width:100%">
+          <button style="flex:1">5m</button>
+          <button class="is-active" style="flex:1">1h</button>
+          <button style="flex:1">24h</button>
+          <button style="flex:1">7d</button>
+        </div>
+        <div class="ds-row" style="margin-top:10px;justify-content:space-between">
+          <span class="op-muted" style="font-size:12px">15:00 – now</span>
+          <label class="ds-inline"><span class="switch"><input type="checkbox" checked><span class="switch-slider"></span></span> live</label>
+        </div>
+      </div>
+
+      <div class="lg-rail-section" style="border:0">
+        <button class="ghost" style="width:100%">Save view</button>
+      </div>
+    </aside>
+
+    <!-- Stream -->
+    <section class="lg-stream-wrap">
+      <div class="lg-toolbar">
+        <div class="ds-row">
+          <span class="chip">whisperanchor <button>×</button></span>
+          <span class="chip">level≥INFO <button>×</button></span>
+          <span class="chip">path:/api/anchor/* <button>×</button></span>
+          <button class="ghost icon-btn">+ Filter</button>
+        </div>
+        <div class="ds-row" style="margin-left:auto">
+          <span class="pill blue"><span class="op-dot is-blue"></span> live · 412 lines / min</span>
+          <button class="ghost">Pause</button>
+          <button class="ghost">Download</button>
+        </div>
+      </div>
+
+      <pre class="lg-stream"><span class="lg-row"><span class="lg-time">15:42:01.412</span><span class="lg-svc">whisperanchor/api</span><span class="lg-lvl lvl-info">INFO</span> <span class="lg-msg">starting embedding-cache migration (batch 1/12)</span></span>
+<span class="lg-row"><span class="lg-time">15:42:01.998</span><span class="lg-svc">whisperanchor/api</span><span class="lg-lvl lvl-info">INFO</span> <span class="lg-msg">POST /api/anchor/remember 201 12ms <code>anchor_id=42891</code></span></span>
+<span class="lg-row"><span class="lg-time">15:42:02.114</span><span class="lg-svc">whisperanchor/indexer</span><span class="lg-lvl lvl-debug">DEBUG</span> <span class="lg-msg">indexing batch size=128 from queue=primary</span></span>
+<span class="lg-row"><span class="lg-time">15:42:03.001</span><span class="lg-svc">open-design/web</span><span class="lg-lvl lvl-info">INFO</span> <span class="lg-msg">GET / 200 18ms <code>session=anon</code></span></span>
+<span class="lg-row"><span class="lg-time">15:42:03.412</span><span class="lg-svc">whisperanchor/api</span><span class="lg-lvl lvl-info">INFO</span> <span class="lg-msg">prewarm hit: 8423 / 8500 anchors</span></span>
+<span class="lg-row is-highlight"><span class="lg-time">15:42:04.221</span><span class="lg-svc">whisperanchor/api</span><span class="lg-lvl lvl-warn">WARN</span> <span class="lg-msg">neo4j relation `RELATES_TO` missing index, falling back to scan <code>duration=842ms</code></span></span>
+<span class="lg-row"><span class="lg-time">15:42:05.103</span><span class="lg-svc">whisperanchor/api</span><span class="lg-lvl lvl-info">INFO</span> <span class="lg-msg">POST /api/anchor/search 200 38ms <code>q="dev workflow"</code></span></span>
+<span class="lg-row"><span class="lg-time">15:42:06.001</span><span class="lg-svc">whisperanchor/indexer</span><span class="lg-lvl lvl-debug">DEBUG</span> <span class="lg-msg">batch flush, 128 anchors persisted</span></span>
+<span class="lg-row"><span class="lg-time">15:42:06.421</span><span class="lg-svc">open-design/web</span><span class="lg-lvl lvl-info">INFO</span> <span class="lg-msg">GET /api/sidecar/health 200 4ms</span></span>
+<span class="lg-row is-highlight"><span class="lg-time">15:42:07.998</span><span class="lg-svc">whisperanchor/indexer</span><span class="lg-lvl lvl-err">ERROR</span> <span class="lg-msg">pod-1: SIGTERM received, draining queue (47 pending)</span></span>
+<span class="lg-row"><span class="lg-time">15:42:08.103</span><span class="lg-svc">whisperanchor/api</span><span class="lg-lvl lvl-info">INFO</span> <span class="lg-msg">rollout: 2/3 ready, 1 terminating</span></span>
+<span class="lg-row"><span class="lg-time">15:42:09.221</span><span class="lg-svc">whisperanchor/api</span><span class="lg-lvl lvl-info">INFO</span> <span class="lg-msg">POST /api/anchor/remember 201 11ms</span></span>
+<span class="lg-row"><span class="lg-time">15:42:10.001</span><span class="lg-svc">whisperanchor/indexer</span><span class="lg-lvl lvl-debug">DEBUG</span> <span class="lg-msg">indexer pod-2: claimed lease primary-2</span></span>
+<span class="lg-row"><span class="lg-time">15:42:10.412</span><span class="lg-svc">open-design/web</span><span class="lg-lvl lvl-info">INFO</span> <span class="lg-msg">GET /api/projects 200 14ms <code>count=14</code></span></span>
+<span class="lg-row"><span class="lg-time">15:42:11.103</span><span class="lg-svc">whisperanchor/api</span><span class="lg-lvl lvl-warn">WARN</span> <span class="lg-msg">slow query: anchor.search neo4j 1.2s</span></span>
+<span class="lg-row"><span class="lg-time">15:42:11.998</span><span class="lg-svc">whisperanchor/api</span><span class="lg-lvl lvl-info">INFO</span> <span class="lg-msg">rollout: 3/3 ready — complete</span></span>
+<span class="lg-row"><span class="lg-time">15:42:12.412</span><span class="lg-svc">whisperanchor/indexer</span><span class="lg-lvl lvl-info">INFO</span> <span class="lg-msg">queue drained, resuming consume</span></span>
+<span class="lg-row is-highlight"><span class="lg-time">15:42:13.001</span><span class="lg-svc">lobechat</span><span class="lg-lvl lvl-err">ERROR</span> <span class="lg-msg">uncaught: TypeError: cannot read properties of undefined (reading 'session') <code>at handler.ts:142</code></span></span>
+<span class="lg-row"><span class="lg-time">15:42:13.421</span><span class="lg-svc">lobechat</span><span class="lg-lvl lvl-warn">WARN</span> <span class="lg-msg">restarting (attempt 3 / 5)</span></span>
+<span class="lg-row"><span class="lg-time">15:42:14.103</span><span class="lg-svc">whisperanchor/api</span><span class="lg-lvl lvl-info">INFO</span> <span class="lg-msg">POST /api/anchor/search 200 22ms</span></span>
+<span class="lg-row"><span class="lg-time">15:42:14.998</span><span class="lg-svc">whisperanchor/api</span><span class="lg-lvl lvl-info">INFO</span> <span class="lg-msg">GET /healthz 200 1ms</span></span></pre>
+
+      <div class="lg-foot">
+        <span class="op-muted">Showing 4,294 of 4,294 events · last update 1s ago</span>
+        <div class="ds-row">
+          <button class="ghost icon-btn">↑ jump to error</button>
+          <button class="ghost icon-btn">↓ tail</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</template>
+
+<script src="app-shell.js"></script>
+<script>OpalShell.init('logs', { crumbs: ['Workspace', 'Logs'], actions: '<button class="ghost">Open in terminal</button>' });</script>
+</body>
+</html>

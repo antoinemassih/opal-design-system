@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cluster · Opal Proxima</title>
+  <link rel="stylesheet" href="../../design-system/design-system.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-page="cluster">
+
+<template id="page-content">
+  <div class="cl-toolbar">
+    <div class="segmented">
+      <button>Last 15m</button>
+      <button class="is-active">Last 1h</button>
+      <button>Last 6h</button>
+      <button>Last 24h</button>
+      <button>Last 7d</button>
+    </div>
+    <div class="ds-row" style="margin-left:auto">
+      <span class="pill blue"><span class="op-dot is-blue"></span> auto-refresh 10s</span>
+      <button class="ghost">Export</button>
+    </div>
+  </div>
+
+  <!-- Top metric tiles with sparklines -->
+  <div class="cl-tile-grid">
+    <div class="cl-tile">
+      <div class="cl-tile-head">
+        <span class="op-card-label">Cluster CPU</span>
+        <span class="pill amber">↑ 4.2%</span>
+      </div>
+      <div class="cl-tile-value">42<span class="cl-tile-unit">%</span></div>
+      <svg class="cl-spark" viewBox="0 0 200 40" preserveAspectRatio="none">
+        <polyline points="0,28 12,26 24,30 36,22 48,24 60,18 72,20 84,12 96,16 108,14 120,18 132,12 144,16 156,10 168,14 180,8 192,12 200,9" fill="none" stroke="var(--accent)" stroke-width="2"/>
+        <polyline points="0,28 12,26 24,30 36,22 48,24 60,18 72,20 84,12 96,16 108,14 120,18 132,12 144,16 156,10 168,14 180,8 192,12 200,9 200,40 0,40" fill="var(--accent-tint)" stroke="none"/>
+      </svg>
+    </div>
+
+    <div class="cl-tile">
+      <div class="cl-tile-head">
+        <span class="op-card-label">Memory</span>
+        <span class="pill green">stable</span>
+      </div>
+      <div class="cl-tile-value">28<span class="cl-tile-unit">/60 GB</span></div>
+      <svg class="cl-spark" viewBox="0 0 200 40" preserveAspectRatio="none">
+        <polyline points="0,20 12,21 24,19 36,22 48,20 60,18 72,21 84,20 96,19 108,21 120,18 132,20 144,19 156,21 168,22 180,20 192,21 200,20" fill="none" stroke="var(--green)" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <div class="cl-tile">
+      <div class="cl-tile-head">
+        <span class="op-card-label">Pod restarts (1h)</span>
+        <span class="pill red">↑ 3</span>
+      </div>
+      <div class="cl-tile-value">7</div>
+      <svg class="cl-spark" viewBox="0 0 200 40" preserveAspectRatio="none">
+        <g fill="var(--red)">
+          <rect x="0"   y="32" width="8" height="8"/>
+          <rect x="14"  y="28" width="8" height="12"/>
+          <rect x="28"  y="36" width="8" height="4"/>
+          <rect x="42"  y="32" width="8" height="8"/>
+          <rect x="56"  y="36" width="8" height="4"/>
+          <rect x="70"  y="36" width="8" height="4"/>
+          <rect x="84"  y="32" width="8" height="8"/>
+          <rect x="98"  y="36" width="8" height="4"/>
+          <rect x="112" y="36" width="8" height="4"/>
+          <rect x="126" y="28" width="8" height="12"/>
+          <rect x="140" y="20" width="8" height="20"/>
+          <rect x="154" y="16" width="8" height="24"/>
+          <rect x="168" y="12" width="8" height="28"/>
+          <rect x="182" y="20" width="8" height="20"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="cl-tile">
+      <div class="cl-tile-head">
+        <span class="op-card-label">Request rate</span>
+        <span class="pill blue">412 rps</span>
+      </div>
+      <div class="cl-tile-value">412</div>
+      <svg class="cl-spark" viewBox="0 0 200 40" preserveAspectRatio="none">
+        <polyline points="0,30 12,28 24,22 36,24 48,18 60,14 72,18 84,12 96,16 108,8 120,12 132,6 144,10 156,14 168,8 180,12 192,6 200,10" fill="none" stroke="var(--blue)" stroke-width="2"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="cl-pair">
+    <!-- Node grid -->
+    <div class="card cl-nodes">
+      <div class="cl-section-head">
+        <div>
+          <div class="op-card-label">Nodes · 4 healthy</div>
+          <div class="op-muted" style="font-size:12.5px">Click a node to drill in</div>
+        </div>
+        <div class="segmented">
+          <button class="is-active">CPU</button>
+          <button>Mem</button>
+          <button>Disk</button>
+        </div>
+      </div>
+
+      <div class="cl-node-grid">
+        <div class="cl-node">
+          <div class="cl-node-head">
+            <span class="op-dot is-green"></span>
+            <div>
+              <div class="cl-node-name">prox-1</div>
+              <div class="cl-node-sub">control-plane · 192.168.1.71</div>
+            </div>
+            <span class="pill" style="margin-left:auto">6 cores</span>
+          </div>
+          <div class="cl-node-cells">
+            <span style="background:color-mix(in srgb, var(--green) 60%, transparent)"></span>
+            <span style="background:color-mix(in srgb, var(--green) 50%, transparent)"></span>
+            <span style="background:color-mix(in srgb, var(--green) 40%, transparent)"></span>
+            <span style="background:color-mix(in srgb, var(--green) 70%, transparent)"></span>
+            <span style="background:color-mix(in srgb, var(--green) 30%, transparent)"></span>
+            <span style="background:color-mix(in srgb, var(--green) 55%, transparent)"></span>
+          </div>
+          <div class="cl-node-foot"><span>22% CPU · 6.4 GB</span><span class="op-muted">18 pods</span></div>
+        </div>
+
+        <div class="cl-node">
+          <div class="cl-node-head">
+            <span class="op-dot is-green"></span>
+            <div>
+              <div class="cl-node-name">prox-2</div>
+              <div class="cl-node-sub">worker · 192.168.1.42</div>
+            </div>
+            <span class="pill" style="margin-left:auto">4 cores</span>
+          </div>
+          <div class="cl-node-cells">
+            <span style="background:color-mix(in srgb, var(--green) 70%, transparent)"></span>
+            <span style="background:color-mix(in srgb, var(--amber) 65%, transparent)"></span>
+            <span style="background:color-mix(in srgb, var(--green) 55%, transparent)"></span>
+            <span style="background:color-mix(in srgb, var(--amber) 60%, transparent)"></span>
+          </div>
+          <div class="cl-node-foot"><span>48% CPU · 9.1 GB</span><span class="op-muted">14 pods</span></div>
+        </div>
+
+        <div class="cl-node">
+          <div class="cl-node-head">
+            <span class="op-dot is-amber"></span>
+            <div>
+              <div class="cl-node-name">prox-3</div>
+              <div class="cl-node-sub">worker · 192.168.1.89</div>
+            </div>
+            <span class="pill" style="margin-left:auto">4 cores</span>
+          </div>
+          <div class="cl-node-cells">
+            <span style="background:color-mix(in srgb, var(--amber) 80%, transparent)"></span>
+            <span style="background:color-mix(in srgb, var(--amber) 90%, transparent)"></span>
+            <span style="background:color-mix(in srgb, var(--red) 70%, transparent)"></span>
+            <span style="background:color-mix(in srgb, var(--amber) 85%, transparent)"></span>
+          </div>
+          <div class="cl-node-foot"><span>84% CPU · 11.3 GB</span><span class="op-muted">9 pods</span></div>
+        </div>
+
+        <div class="cl-node">
+          <div class="cl-node-head">
+            <span class="op-dot is-green"></span>
+            <div>
+              <div class="cl-node-name">prox-4</div>
+              <div class="cl-node-sub">worker · 192.168.1.143</div>
+            </div>
+            <span class="pill" style="margin-left:auto">4 cores</span>
+          </div>
+          <div class="cl-node-cells">
+            <span style="background:color-mix(in srgb, var(--green) 45%, transparent)"></span>
+            <span style="background:color-mix(in srgb, var(--green) 35%, transparent)"></span>
+            <span style="background:color-mix(in srgb, var(--green) 40%, transparent)"></span>
+            <span style="background:color-mix(in srgb, var(--green) 30%, transparent)"></span>
+          </div>
+          <div class="cl-node-foot"><span>18% CPU · 4.2 GB</span><span class="op-muted">11 pods</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top consumers -->
+    <div class="card">
+      <div class="op-card-label">Top consumers · CPU</div>
+      <div style="display:grid;gap:12px;margin-top:10px">
+        <div>
+          <div class="ds-progress-row"><span>whisperanchor / indexer</span><span class="op-muted">38%</span></div>
+          <div class="progress"><div class="progress-bar" style="width:84%"></div></div>
+        </div>
+        <div>
+          <div class="ds-progress-row"><span>open-design / web</span><span class="op-muted">22%</span></div>
+          <div class="progress blue"><div class="progress-bar" style="width:52%"></div></div>
+        </div>
+        <div>
+          <div class="ds-progress-row"><span>unperfect-api / strapi</span><span class="op-muted">14%</span></div>
+          <div class="progress green"><div class="progress-bar" style="width:34%"></div></div>
+        </div>
+        <div>
+          <div class="ds-progress-row"><span>lobechat</span><span class="op-muted">9%</span></div>
+          <div class="progress red"><div class="progress-bar" style="width:24%"></div></div>
+        </div>
+        <div>
+          <div class="ds-progress-row"><span>urchinspike</span><span class="op-muted">7%</span></div>
+          <div class="progress amber"><div class="progress-bar" style="width:17%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stacked bar chart + alerts -->
+  <div class="cl-pair">
+    <div class="card">
+      <div class="cl-section-head">
+        <div class="op-card-label">Requests by service · last hour</div>
+        <div class="ds-row" style="gap:14px">
+          <span class="ds-row" style="gap:4px;font-size:11px;color:var(--text-muted)"><span style="width:8px;height:8px;background:var(--blue);border-radius:2px"></span> 2xx</span>
+          <span class="ds-row" style="gap:4px;font-size:11px;color:var(--text-muted)"><span style="width:8px;height:8px;background:var(--amber);border-radius:2px"></span> 3xx</span>
+          <span class="ds-row" style="gap:4px;font-size:11px;color:var(--text-muted)"><span style="width:8px;height:8px;background:var(--red);border-radius:2px"></span> 5xx</span>
+        </div>
+      </div>
+
+      <div class="cl-bars">
+        <!-- 12 buckets -->
+        <div class="cl-bar"><span style="height:42%;background:var(--blue)"></span><span style="height:8%;background:var(--amber)"></span><span style="height:3%;background:var(--red)"></span></div>
+        <div class="cl-bar"><span style="height:48%;background:var(--blue)"></span><span style="height:6%;background:var(--amber)"></span><span style="height:2%;background:var(--red)"></span></div>
+        <div class="cl-bar"><span style="height:36%;background:var(--blue)"></span><span style="height:10%;background:var(--amber)"></span><span style="height:1%;background:var(--red)"></span></div>
+        <div class="cl-bar"><span style="height:55%;background:var(--blue)"></span><span style="height:5%;background:var(--amber)"></span><span style="height:4%;background:var(--red)"></span></div>
+        <div class="cl-bar"><span style="height:62%;background:var(--blue)"></span><span style="height:7%;background:var(--amber)"></span><span style="height:6%;background:var(--red)"></span></div>
+        <div class="cl-bar"><span style="height:58%;background:var(--blue)"></span><span style="height:9%;background:var(--amber)"></span><span style="height:3%;background:var(--red)"></span></div>
+        <div class="cl-bar"><span style="height:72%;background:var(--blue)"></span><span style="height:6%;background:var(--amber)"></span><span style="height:2%;background:var(--red)"></span></div>
+        <div class="cl-bar"><span style="height:65%;background:var(--blue)"></span><span style="height:8%;background:var(--amber)"></span><span style="height:9%;background:var(--red)"></span></div>
+        <div class="cl-bar"><span style="height:78%;background:var(--blue)"></span><span style="height:5%;background:var(--amber)"></span><span style="height:5%;background:var(--red)"></span></div>
+        <div class="cl-bar"><span style="height:82%;background:var(--blue)"></span><span style="height:6%;background:var(--amber)"></span><span style="height:3%;background:var(--red)"></span></div>
+        <div class="cl-bar"><span style="height:88%;background:var(--blue)"></span><span style="height:5%;background:var(--amber)"></span><span style="height:2%;background:var(--red)"></span></div>
+        <div class="cl-bar"><span style="height:74%;background:var(--blue)"></span><span style="height:8%;background:var(--amber)"></span><span style="height:4%;background:var(--red)"></span></div>
+      </div>
+      <div class="cl-bars-axis"><span>15:00</span><span>15:15</span><span>15:30</span><span>15:45</span><span>now</span></div>
+    </div>
+
+    <div class="card">
+      <div class="op-card-label">Active alerts</div>
+      <div style="display:grid;gap:8px;margin-top:10px">
+        <div class="alert danger" style="grid-template-columns:auto 1fr">
+          <span class="alert-icon">×</span>
+          <div><div class="alert-title">prox-3 CPU pressure</div><span class="op-muted">84% sustained for 14m · since 15:28</span></div>
+        </div>
+        <div class="alert warning" style="grid-template-columns:auto 1fr">
+          <span class="alert-icon">!</span>
+          <div><div class="alert-title">lobechat crashloop</div><span class="op-muted">3 restarts in 5m</span></div>
+        </div>
+        <div class="alert info" style="grid-template-columns:auto 1fr">
+          <span class="alert-icon">i</span>
+          <div><div class="alert-title">whisperanchor rollout in progress</div><span class="op-muted">2 / 3 pods replaced</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script src="app-shell.js"></script>
+<script>OpalShell.init('cluster', { crumbs: ['Cluster', 'Overview'], actions: '<button class="ghost">Drain node</button>' });</script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Worktrees · Opal Proxima</title>
+  <link rel="stylesheet" href="../../design-system/design-system.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-page="worktrees">
+
+<template id="page-content">
+  <!-- Toolbar -->
+  <div class="wt-toolbar">
+    <div class="segmented">
+      <button class="is-active">Board</button>
+      <button>List</button>
+      <button>Calendar</button>
+    </div>
+    <div class="ds-row">
+      <span class="chip">project:whisperanchor <button>×</button></span>
+      <span class="chip">author:antoine <button>×</button></span>
+      <button class="ghost icon-btn">+ Filter</button>
+    </div>
+    <div class="ds-row" style="margin-left:auto">
+      <div class="avatar-stack">
+        <span class="avatar accent">AM</span>
+        <span class="avatar green">JD</span>
+        <span class="avatar blue">SK</span>
+        <span class="avatar">+2</span>
+      </div>
+      <button class="primary">New worktree</button>
+    </div>
+  </div>
+
+  <!-- Kanban -->
+  <div class="kanban">
+    <!-- Column: Branch -->
+    <section class="kanban-col">
+      <header class="kanban-col-head">
+        <div><span class="op-dot is-blue"></span> Branch <span class="op-muted">3</span></div>
+        <button class="ghost icon-btn">+</button>
+      </header>
+
+      <article class="kanban-card">
+        <div class="kanban-card-head">
+          <span class="pill blue">feature</span>
+          <span class="op-muted">whisperanchor</span>
+        </div>
+        <div class="kanban-card-title">Add embedding cache for repeat queries</div>
+        <div class="kanban-card-desc">Skip the OpenAI call when the prompt hash matches a recent entry. Target: 35% cost reduction on hot anchors.</div>
+        <div class="kanban-card-foot">
+          <code class="kbc-branch">feat/embedding-cache</code>
+          <span class="avatar accent">AM</span>
+        </div>
+      </article>
+
+      <article class="kanban-card">
+        <div class="kanban-card-head">
+          <span class="pill purple">refactor</span>
+          <span class="op-muted">unperfect-api</span>
+        </div>
+        <div class="kanban-card-title">Split tenant resolver into a middleware</div>
+        <div class="kanban-card-desc">Pull the tenant lookup out of each route handler into a single resolver chain.</div>
+        <div class="kanban-card-foot">
+          <code class="kbc-branch">refactor/tenant-mw</code>
+          <span class="avatar green">JD</span>
+        </div>
+      </article>
+
+      <article class="kanban-card">
+        <div class="kanban-card-head">
+          <span class="pill amber">fix</span>
+          <span class="op-muted">open-design</span>
+        </div>
+        <div class="kanban-card-title">Composer drops mentions on paste</div>
+        <div class="kanban-card-foot">
+          <code class="kbc-branch">fix/mention-paste</code>
+          <span class="avatar blue">SK</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Column: In review -->
+    <section class="kanban-col">
+      <header class="kanban-col-head">
+        <div><span class="op-dot is-amber"></span> In review <span class="op-muted">2</span></div>
+        <button class="ghost icon-btn">+</button>
+      </header>
+
+      <article class="kanban-card">
+        <div class="kanban-card-head">
+          <span class="pill blue">feature</span>
+          <span class="op-muted">opal-proxima</span>
+        </div>
+        <div class="kanban-card-title">Streaming logs over WebSocket</div>
+        <div class="kanban-card-desc">Replaces the polling endpoint. Falls back gracefully on connection loss.</div>
+        <div class="kanban-card-checks">
+          <div><span class="op-dot is-green"></span>build</div>
+          <div><span class="op-dot is-green"></span>tests</div>
+          <div><span class="op-dot is-amber"></span>e2e (running)</div>
+        </div>
+        <div class="kanban-card-foot">
+          <span class="pill green">+382 −47</span>
+          <span class="avatar accent">AM</span>
+        </div>
+      </article>
+
+      <article class="kanban-card">
+        <div class="kanban-card-head">
+          <span class="pill amber">fix</span>
+          <span class="op-muted">whisperanchor</span>
+        </div>
+        <div class="kanban-card-title">neo4j relation index missing in migration</div>
+        <div class="kanban-card-desc">Adds the <code>RELATES_TO</code> index to migration 0009. Backfill safe.</div>
+        <div class="kanban-card-checks">
+          <div><span class="op-dot is-red"></span>build</div>
+        </div>
+        <div class="kanban-card-foot">
+          <span class="pill red">CI failing</span>
+          <span class="avatar green">JD</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Column: Staging -->
+    <section class="kanban-col">
+      <header class="kanban-col-head">
+        <div><span class="op-dot is-amber"></span> Staging <span class="op-muted">1</span></div>
+        <button class="ghost icon-btn">+</button>
+      </header>
+
+      <article class="kanban-card is-deploying">
+        <div class="kanban-card-head">
+          <span class="pill amber">deploying</span>
+          <span class="op-muted">whisperanchor</span>
+        </div>
+        <div class="kanban-card-title">v0.5.3 — embedding cache + relation index</div>
+        <div class="kanban-card-desc">Rolling update, 2/3 pods replaced.</div>
+        <div class="progress amber" style="margin-top:8px"><div class="progress-bar" style="width:66%"></div></div>
+        <div class="kanban-card-foot">
+          <span class="op-muted">started 42s ago</span>
+          <button class="ghost icon-btn">Cancel</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Column: Production -->
+    <section class="kanban-col">
+      <header class="kanban-col-head">
+        <div><span class="op-dot is-green"></span> Production <span class="op-muted">3</span></div>
+        <button class="ghost icon-btn">+</button>
+      </header>
+
+      <article class="kanban-card">
+        <div class="kanban-card-head">
+          <span class="pill green">live</span>
+          <span class="op-muted">open-design</span>
+        </div>
+        <div class="kanban-card-title">v0.7.0 — design-system rewrite</div>
+        <div class="kanban-card-foot">
+          <span class="op-muted">2h ago</span>
+          <span class="avatar accent">AM</span>
+        </div>
+      </article>
+
+      <article class="kanban-card">
+        <div class="kanban-card-head">
+          <span class="pill green">live</span>
+          <span class="op-muted">unperfect-api</span>
+        </div>
+        <div class="kanban-card-title">v2.3.1 — patch tenant resolver</div>
+        <div class="kanban-card-foot">
+          <span class="op-muted">5h ago</span>
+          <span class="avatar green">JD</span>
+        </div>
+      </article>
+
+      <article class="kanban-card">
+        <div class="kanban-card-head">
+          <span class="pill green">live</span>
+          <span class="op-muted">urchinspike</span>
+        </div>
+        <div class="kanban-card-title">v0.4.2 — scope router perf</div>
+        <div class="kanban-card-foot">
+          <span class="op-muted">yesterday</span>
+          <span class="avatar blue">SK</span>
+        </div>
+      </article>
+    </section>
+  </div>
+</template>
+
+<script src="app-shell.js"></script>
+<script>OpalShell.init('worktrees', { crumbs: ['Workspace', 'Worktrees'], actions: '<button class="ghost">Import branch</button><button class="primary">New worktree</button>' });</script>
+</body>
+</html>

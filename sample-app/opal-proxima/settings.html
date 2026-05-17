@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Settings · Opal Proxima</title>
+  <link rel="stylesheet" href="../../design-system/design-system.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-page="settings">
+
+<template id="page-content">
+  <div class="st-shell">
+    <!-- Subnav -->
+    <aside class="st-subnav">
+      <div class="op-nav-section">Organization</div>
+      <a href="#general" class="op-nav-item is-active">General</a>
+      <a href="#members" class="op-nav-item">Members <span class="op-nav-count">8</span></a>
+      <a href="#tokens" class="op-nav-item">API tokens</a>
+      <a href="#webhooks" class="op-nav-item">Webhooks</a>
+      <a href="#billing" class="op-nav-item">Billing</a>
+
+      <div class="op-nav-section">Preferences</div>
+      <a href="#notifications" class="op-nav-item">Notifications</a>
+      <a href="#integrations" class="op-nav-item">Integrations</a>
+
+      <div class="op-nav-section">Advanced</div>
+      <a href="#danger" class="op-nav-item" style="color:var(--red)">Danger zone</a>
+    </aside>
+
+    <!-- Settings sections -->
+    <section class="st-body">
+
+      <!-- General -->
+      <div class="st-section" id="general">
+        <div class="st-section-head">
+          <h2>General</h2>
+          <p>How your organization appears across Opal Proxima.</p>
+        </div>
+
+        <div class="st-form">
+          <div class="st-row">
+            <div class="st-row-label">
+              <div class="st-row-title">Organization name</div>
+              <div class="st-row-desc">Used in the sidebar, billing receipts, and the public profile.</div>
+            </div>
+            <div class="st-row-input">
+              <input value="Antoine's Lab" />
+            </div>
+          </div>
+
+          <div class="st-row">
+            <div class="st-row-label">
+              <div class="st-row-title">URL slug</div>
+              <div class="st-row-desc">Used in CLI commands and webhook URLs.</div>
+            </div>
+            <div class="st-row-input">
+              <div class="st-input-prefix">
+                <span class="st-input-prefix-text">opalproxima.com/</span>
+                <input value="antoines-lab" />
+              </div>
+            </div>
+          </div>
+
+          <div class="st-row">
+            <div class="st-row-label">
+              <div class="st-row-title">Default namespace</div>
+              <div class="st-row-desc">Where new projects deploy by default.</div>
+            </div>
+            <div class="st-row-input">
+              <select style="max-width:240px">
+                <option>dev</option>
+                <option>prod</option>
+                <option>apps</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="st-row">
+            <div class="st-row-label">
+              <div class="st-row-title">Logo</div>
+              <div class="st-row-desc">PNG or SVG. Recommended 128 × 128.</div>
+            </div>
+            <div class="st-row-input">
+              <div class="ds-row">
+                <div style="width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--purple));box-shadow:var(--shadow-sm)"></div>
+                <button class="ghost">Upload</button>
+                <button class="ghost">Remove</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="st-section-foot">
+          <span class="op-muted" style="font-size:12px">Changes are saved automatically.</span>
+          <div class="ds-row">
+            <button class="ghost">Discard</button>
+            <button class="primary">Save changes</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Members -->
+      <div class="st-section" id="members">
+        <div class="st-section-head st-section-head-row">
+          <div>
+            <h2>Members</h2>
+            <p>8 people have access to this organization.</p>
+          </div>
+          <button class="primary">Invite member</button>
+        </div>
+
+        <div class="panel op-table-wrap">
+          <table class="op-table">
+            <thead>
+              <tr>
+                <th>Member</th>
+                <th>Role</th>
+                <th>2FA</th>
+                <th>Last active</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="op-proj"><span class="avatar accent">AM</span>
+                    <div><div class="op-proj-name">Antoine Abdul-Massih</div><div class="op-proj-sub">antoine@amassih.dev · owner</div></div>
+                  </div>
+                </td>
+                <td><select style="width:auto;max-width:140px"><option>Owner</option><option>Admin</option><option>Member</option></select></td>
+                <td><span class="pill green">enabled</span></td>
+                <td class="op-muted">just now</td>
+                <td class="op-actions"><button class="ghost icon-btn">⋯</button></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="op-proj"><span class="avatar green">JD</span>
+                    <div><div class="op-proj-name">Jane Doe</div><div class="op-proj-sub">jane@amassih.dev</div></div>
+                  </div>
+                </td>
+                <td><select style="width:auto;max-width:140px"><option>Admin</option><option>Owner</option><option>Member</option></select></td>
+                <td><span class="pill green">enabled</span></td>
+                <td class="op-muted">5 min ago</td>
+                <td class="op-actions"><button class="ghost icon-btn">⋯</button></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="op-proj"><span class="avatar blue">SK</span>
+                    <div><div class="op-proj-name">Sam Kim</div><div class="op-proj-sub">sam@amassih.dev</div></div>
+                  </div>
+                </td>
+                <td><select style="width:auto;max-width:140px"><option>Member</option><option>Admin</option></select></td>
+                <td><span class="pill amber">missing</span></td>
+                <td class="op-muted">2h ago</td>
+                <td class="op-actions"><button class="ghost icon-btn">⋯</button></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="op-proj"><span class="avatar purple">RP</span>
+                    <div><div class="op-proj-name">Riley Park</div><div class="op-proj-sub">riley@external.dev · pending invite</div></div>
+                  </div>
+                </td>
+                <td><span class="pill">invited</span></td>
+                <td><span class="op-muted">—</span></td>
+                <td class="op-muted">never</td>
+                <td class="op-actions"><button class="ghost icon-btn">Resend</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Notifications -->
+      <div class="st-section" id="notifications">
+        <div class="st-section-head">
+          <h2>Notifications</h2>
+          <p>Choose what reaches you and where.</p>
+        </div>
+
+        <div class="st-form">
+          <div class="st-row">
+            <div class="st-row-label">
+              <div class="st-row-title">Deploy success</div>
+              <div class="st-row-desc">When a promotion to prod finishes.</div>
+            </div>
+            <div class="st-row-input st-toggles">
+              <label class="ds-inline"><span class="switch"><input type="checkbox" checked><span class="switch-slider"></span></span> Email</label>
+              <label class="ds-inline"><span class="switch"><input type="checkbox" checked><span class="switch-slider"></span></span> Slack</label>
+              <label class="ds-inline"><span class="switch"><input type="checkbox"><span class="switch-slider"></span></span> PagerDuty</label>
+            </div>
+          </div>
+
+          <div class="st-row">
+            <div class="st-row-label">
+              <div class="st-row-title">Deploy failure</div>
+              <div class="st-row-desc">When CI or rollout fails.</div>
+            </div>
+            <div class="st-row-input st-toggles">
+              <label class="ds-inline"><span class="switch"><input type="checkbox" checked><span class="switch-slider"></span></span> Email</label>
+              <label class="ds-inline"><span class="switch"><input type="checkbox" checked><span class="switch-slider"></span></span> Slack</label>
+              <label class="ds-inline"><span class="switch"><input type="checkbox" checked><span class="switch-slider"></span></span> PagerDuty</label>
+            </div>
+          </div>
+
+          <div class="st-row">
+            <div class="st-row-label">
+              <div class="st-row-title">Pod restarts &gt; 3 / 5min</div>
+              <div class="st-row-desc">Threshold-based incident.</div>
+            </div>
+            <div class="st-row-input st-toggles">
+              <label class="ds-inline"><span class="switch"><input type="checkbox"><span class="switch-slider"></span></span> Email</label>
+              <label class="ds-inline"><span class="switch"><input type="checkbox" checked><span class="switch-slider"></span></span> Slack</label>
+              <label class="ds-inline"><span class="switch"><input type="checkbox" checked><span class="switch-slider"></span></span> PagerDuty</label>
+            </div>
+          </div>
+
+          <div class="st-row">
+            <div class="st-row-label">
+              <div class="st-row-title">Weekly summary</div>
+              <div class="st-row-desc">Sent every Monday at 9am.</div>
+            </div>
+            <div class="st-row-input">
+              <label class="ds-inline"><span class="switch"><input type="checkbox" checked><span class="switch-slider"></span></span> Send</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Danger zone -->
+      <div class="st-section" id="danger">
+        <div class="st-section-head">
+          <h2 style="color:var(--red)">Danger zone</h2>
+          <p>Destructive actions. Each requires a typed confirmation.</p>
+        </div>
+
+        <div class="st-danger">
+          <div class="st-danger-row">
+            <div>
+              <div class="st-row-title">Transfer ownership</div>
+              <div class="st-row-desc">Move this organization to another account.</div>
+            </div>
+            <button class="ghost">Transfer…</button>
+          </div>
+          <div class="st-danger-row">
+            <div>
+              <div class="st-row-title">Archive organization</div>
+              <div class="st-row-desc">Stops all deployments. Read-only access. Reversible within 30 days.</div>
+            </div>
+            <button class="ghost" style="color:var(--red);border-color:var(--red-border)">Archive…</button>
+          </div>
+          <div class="st-danger-row">
+            <div>
+              <div class="st-row-title">Delete organization</div>
+              <div class="st-row-desc">Permanently removes every project, deployment, log, and secret. This cannot be undone.</div>
+            </div>
+            <button class="primary" style="background:var(--red);border-color:var(--red);box-shadow:none">Delete…</button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </div>
+</template>
+
+<script src="app-shell.js"></script>
+<script>OpalShell.init('settings', { crumbs: ['Organization', 'Settings'] });</script>
+</body>
+</html>
